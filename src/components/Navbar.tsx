@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Phone } from "lucide-react";
 
 interface NavItem {
   label: string;
@@ -49,7 +48,6 @@ export function Navbar({ navItems }: NavbarProps) {
           </ul>
           <Button asChild variant="default" className="bg-orange-600 hover:bg-orange-700 hidden md:block">
             <Link href="https://wa.me/523331234567?text=Hola%20quiero%20pedir%20en%20Taquer%C3%ADa%20del%20Abuelo" target="_blank" rel="noopener noreferrer">
-              <Phone className="w-4 h-4 mr-2" />
               Pide por WhatsApp
             </Link>
           </Button>
