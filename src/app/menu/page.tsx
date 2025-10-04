@@ -46,7 +46,7 @@ const bebidas = [
 
 export default function Menu() {
   return (
-    <div className="min-h-screen pt-16">
+    <div className="min-h-screen">
       <Navbar navItems={navItems} />
       
       {/* EncabezadoDeMenu */}

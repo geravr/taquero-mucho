@@ -16,7 +16,7 @@ const navItems = [
 
 export default function Home() {
   return (
-    <div className="pt-16">
+    <div>
       <Navbar navItems={navItems} />
       <Hero />
       <PropuestaDeValor />

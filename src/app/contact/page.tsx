@@ -49,7 +49,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen pt-16">
+    <div className="min-h-screen">
       <Toaster /> {/* Para mostrar toasts de Sonner */}
       <Navbar navItems={navItems} />
       
