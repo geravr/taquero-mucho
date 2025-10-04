@@ -49,16 +49,16 @@ export function Navbar({ navItems }: NavbarProps) {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white shadow-md" : "bg-white/20"}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-20">
           {/* Logo en contenedor cuadrado con esquinas redondeadas y bg-white */}
           <Link href="/" className="flex items-center" onClick={closeMobileMenu}>
-            <div className="w-16 h-16 bg-white rounded-lg flex items-center justify-center shadow-md p-1">
+            <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center shadow-md p-1">
               <Image
                 src="/logo-taqueria.png"
                 alt="Taquería del Abuelo"
                 width={120}
                 height={120}
-                className="h-14 w-auto object-contain"
+                className="h-18 w-auto object-contain"
               />
             </div>
           </Link>
