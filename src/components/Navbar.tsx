@@ -52,7 +52,7 @@ export function Navbar({ navItems }: NavbarProps) {
                 alt="Taquería del Abuelo"
                 width={240}
                 height={240}
-                className="h-16 w-auto rounded-full object-contain shadow-md transition-transform group-hover:scale-105"
+                className="h-24 w-auto rounded-full object-contain shadow-md transition-transform group-hover:scale-105"
               />
               <div className="absolute -bottom-1 -right-1 w-2 h-2 bg-orange-600 rounded-full animate-pulse"></div>
             </div>
