@@ -46,13 +46,13 @@ export function Navbar({ navItems }: NavbarProps) {
         <div className="flex justify-between items-center h-16">
           {/* Logo a la izquierda, con un toque sutil de naranja */}
           <Link href="/" className="flex items-end group">
-            <div className="relative -mb-20">
+            <div className="relative -mb-16">
               <Image
                 src="/logo-taqueria.png"
                 alt="Taquería del Abuelo"
-                width={480}
-                height={480}
-                className="h-40 w-auto rounded-full object-contain shadow-md transition-transform group-hover:scale-105"
+                width={384}
+                height={384}
+                className="h-32 w-auto rounded-full object-contain shadow-md transition-transform group-hover:scale-105"
               />
               <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-orange-600 rounded-full animate-pulse"></div>
             </div>
