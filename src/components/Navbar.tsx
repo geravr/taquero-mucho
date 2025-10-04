@@ -43,7 +43,7 @@ export function Navbar({ navItems }: NavbarProps) {
   return (
     <nav className="bg-white shadow-lg border-b border-orange-100 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-24">
+        <div className="flex justify-between items-center h-16">
           {/* Logo a la izquierda, con un toque sutil de naranja */}
           <Link href="/" className="flex items-center group">
             <div className="relative">
@@ -52,7 +52,7 @@ export function Navbar({ navItems }: NavbarProps) {
                 alt="Taquería del Abuelo"
                 width={240}
                 height={240}
-                className="h-10 w-auto rounded-full object-contain shadow-md transition-transform group-hover:scale-105"
+                className="h-16 w-auto rounded-full object-contain shadow-md transition-transform group-hover:scale-105"
               />
               <div className="absolute -bottom-1 -right-1 w-2 h-2 bg-orange-600 rounded-full animate-pulse"></div>
             </div>
