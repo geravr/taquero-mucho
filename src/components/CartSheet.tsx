@@ -6,7 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { ShoppingCart, Trash2, MessageCircle } from "lucide-react";
+import { ShoppingCart, Trash2, MessageCircle, Menu } from "lucide-react";
+import Link from "next/link";
 import { useCart } from "@/store/useCart";
 import { toast } from "sonner";
 
@@ -43,7 +44,7 @@ export function CartSheet() {
     }
 
     const whatsappNumber = "523781421812";
-    const message = `Hola, quiero hacer un pedido:\n\n` +
+    const message = `Hola, quiero hacer un pedido en Taquería del Abuelo:\n\n` +
       cart.map(item => 
         `- ${item.name} x ${item.quantity} ${item.comments ? `(${item.comments})` : ''} - ${item.price}`
       ).join('\n') + 
@@ -76,7 +77,15 @@ export function CartSheet() {
         </SheetHeader>
         <div className="p-4 space-y-3 max-h-[60vh] overflow-y-auto">
           {cart.length === 0 ? (
-            <p className="text-center text-gray-500 py-8">Tu carrito está vacío.</p>
+            <div className="text-center py-8 space-y-4">
+              <p className="text-gray-500">Tu carrito está vacío.</p>
+              <Button asChild variant="outline" className="border-orange-300 text-orange-600 hover:bg-orange-50">
+                <Link href="/menu">
+                  <Menu className="h-4 w-4 mr-2" />
+                  Ver Menú
+                </Link>
+              </Button>
+            </div>
           ) : (
             cart.map((item) => (
               <div key={item.id} className="border rounded-md p-3 space-y-2 bg-gray-50">
