@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -25,7 +25,6 @@ type AddressFormData = z.infer<typeof addressSchema>;
 
 export function CartSheet() {
   const [addressDialogOpen, setAddressDialogOpen] = useState(false);
-  const [savedScrollY, setSavedScrollY] = useState(0);
   const pathname = usePathname();
   const { cart, updateQuantity, updateComments, removeItem, clearCart, openCart, setOpenCart } = useCart();
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
@@ -36,15 +35,6 @@ export function CartSheet() {
       address: "",
     },
   });
-
-  // Save and restore scroll position to prevent unwanted scrolling to top
-  useEffect(() => {
-    if (openCart) {
-      setSavedScrollY(window.scrollY);
-    } else {
-      window.scrollTo(0, savedScrollY);
-    }
-  }, [openCart]);
 
   const parsePrice = (priceStr: string): number => {
     // Extract numeric value from price string (handles single prices or first in range)
