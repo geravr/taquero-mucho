@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +14,7 @@ import { toast } from "sonner";
 
 export function CartSheet() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
   const { cart, updateQuantity, updateComments, removeItem, clearCart } = useCart();
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
@@ -79,12 +81,23 @@ export function CartSheet() {
           {cart.length === 0 ? (
             <div className="text-center py-8 space-y-4">
               <p className="text-gray-500">Tu carrito está vacío.</p>
-              <Button asChild variant="outline" className="border-orange-300 text-orange-600 hover:bg-orange-50">
-                <Link href="/menu">
+              {pathname === '/menu' ? (
+                <Button 
+                  variant="outline" 
+                  className="border-orange-300 text-orange-600 hover:bg-orange-50"
+                  onClick={() => setOpen(false)}
+                >
                   <ForkKnife className="h-4 w-4 mr-2" />
                   Ver Menú
-                </Link>
-              </Button>
+                </Button>
+              ) : (
+                <Button asChild variant="outline" className="border-orange-300 text-orange-600 hover:bg-orange-50">
+                  <Link href="/menu">
+                    <ForkKnife className="h-4 w-4 mr-2" />
+                    Ver Menú
+                  </Link>
+                </Button>
+              )}
             </div>
           ) : (
             cart.map((item) => (
