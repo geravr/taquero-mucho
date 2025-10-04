@@ -10,7 +10,7 @@ export function ResumenNosotros() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
         <div>
           <Image
-            src="https://images.unsplash.com/photo-1552566626-52f8b828add9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+            src="https://static.photos/food/600x400/138"
             alt="Local de Taquería del Abuelo"
             width={600}
             height={400}

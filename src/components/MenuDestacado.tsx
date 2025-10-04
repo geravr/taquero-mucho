@@ -6,9 +6,9 @@ import { MenuItemCard } from "./MenuItemCard";
 
 export function MenuDestacado() {
   const menuItems = [
-    { imagenSrc: "https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", nombre: "Taco al Pastor", precio: "$18" },
-    { imagenSrc: "https://images.unsplash.com/photo-1621996346565-e3cdc0f4a39a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", nombre: "Taco de Rib-Eye", precio: "$18" },
-    { imagenSrc: "https://images.unsplash.com/photo-1511699656952-34342bb7c2f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", nombre: "Taco de Arrachera", precio: "$18" },
+    { imagenSrc: "https://static.photos/food/640x360/45", nombre: "Taco al Pastor", precio: "$18" },
+    { imagenSrc: "https://static.photos/food/640x360/67", nombre: "Taco de Rib-Eye", precio: "$18" },
+    { imagenSrc: "https://static.photos/food/640x360/89", nombre: "Taco de Arrachera", precio: "$18" },
   ];
 
   return (

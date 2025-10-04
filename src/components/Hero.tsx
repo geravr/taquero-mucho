@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
 
 export function Hero() {
   return (
-    <section className="relative h-screen bg-cover bg-center flex items-center justify-center text-center text-white" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1467003909585-2f8a72700288?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')" }}>
+    <section className="relative h-screen bg-cover bg-center flex items-center justify-center text-center text-white" style={{ backgroundImage: "url('https://static.photos/food/1920x1080/42')" }}>
       <div className="absolute inset-0 bg-black bg-opacity-50"></div>
       <div className="relative z-10 max-w-4xl mx-auto px-4">
         <h1 className="text-5xl md:text-6xl font-bold mb-6">
