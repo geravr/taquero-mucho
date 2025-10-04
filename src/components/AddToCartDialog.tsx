@@ -19,23 +19,13 @@ export function AddToCartDialog({ name, price }: AddToCartDialogProps) {
   const [open, setOpen] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [comments, setComments] = useState("");
-  const { addItem, setCartOpen } = useCart();
+  const addItem = useCart((state) => state.addItem);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (quantity > 0) {
       addItem({ name, price, quantity, comments });
-      toast.success(
-        `${quantity} x ${name} agregado al carrito`,
-        {
-          action: {
-            label: "Ver mi pedido",
-            onClick: () => {
-              setCartOpen(true);
-            },
-          },
-        }
-      );
+      toast.success(`${quantity} x ${name} agregado al carrito`);
       setQuantity(1);
       setComments("");
       setOpen(false);
