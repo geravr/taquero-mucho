@@ -30,10 +30,10 @@ export function Navbar({ navItems }: NavbarProps) {
 
   const logoClasses = isScrolled 
     ? "text-2xl font-bold text-gray-900" 
-    : "text-2xl font-bold text-black";  // Cambiado a negro también para el logo en estado inicial
+    : "text-2xl font-bold text-black";
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white shadow-md" : "bg-transparent"}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white shadow-md" : "bg-white/10"}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link href="/" className={`${logoClasses} transition-colors`}>
