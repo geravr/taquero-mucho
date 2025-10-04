@@ -28,15 +28,14 @@ export function Navbar({ navItems }: NavbarProps) {
   // Labels del menú siempre en negro para consistencia
   const navTextClasses = "text-black hover:text-orange-600 transition-colors";
 
-  const logoClasses = isScrolled 
-    ? "text-2xl font-bold text-gray-900" 
-    : "text-2xl font-bold text-black";
+  // Logo siempre en naranja para consistencia
+  const logoClasses = "text-2xl font-bold text-orange-600 transition-colors";
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white shadow-md" : "bg-white/10"}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white shadow-md" : "bg-white/20"}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className={`${logoClasses} transition-colors`}>
+          <Link href="/" className={`${logoClasses}`}>
             Taquería del Abuelo
           </Link>
           <ul className="hidden md:flex space-x-8">
