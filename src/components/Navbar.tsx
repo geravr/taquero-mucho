@@ -25,17 +25,25 @@ export function Navbar({ navItems }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const navTextClasses = isScrolled 
+    ? "text-gray-700 hover:text-orange-600" 
+    : "text-white hover:text-orange-300";
+
+  const logoClasses = isScrolled 
+    ? "text-2xl font-bold text-gray-900" 
+    : "text-2xl font-bold text-white";
+
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white shadow-md" : "bg-transparent"}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className="text-2xl font-bold text-orange-600">
+          <Link href="/" className={`${logoClasses} transition-colors`}>
             Taquería del Abuelo
           </Link>
           <ul className="hidden md:flex space-x-8">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="text-gray-700 hover:text-orange-600 transition-colors">
+                <Link href={item.href} className={`${navTextClasses} transition-colors`}>
                   {item.label}
                 </Link>
               </li>
