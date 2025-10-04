@@ -25,13 +25,12 @@ export function Navbar({ navItems }: NavbarProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navTextClasses = isScrolled 
-    ? "text-black hover:text-orange-600" 
-    : "text-white hover:text-orange-300";
+  // Labels del menú siempre en negro para consistencia
+  const navTextClasses = "text-black hover:text-orange-600 transition-colors";
 
   const logoClasses = isScrolled 
     ? "text-2xl font-bold text-gray-900" 
-    : "text-2xl font-bold text-white";
+    : "text-2xl font-bold text-black";  // Cambiado a negro también para el logo en estado inicial
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white shadow-md" : "bg-transparent"}`}>
@@ -43,7 +42,7 @@ export function Navbar({ navItems }: NavbarProps) {
           <ul className="hidden md:flex space-x-8">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={`${navTextClasses} transition-colors`}>
+                <Link href={item.href} className={`${navTextClasses}`}>
                   {item.label}
                 </Link>
               </li>
