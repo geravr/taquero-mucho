@@ -86,7 +86,7 @@ export function CartSheet() {
 
   return (
     <>
-      <Sheet open={openCart} onOpenChange={setOpenCart}>
+      <Sheet open={openCart} onOpenChange={setOpenCart} restoreFocus={false}>
         <SheetTrigger asChild>
           <Button variant="outline" className="relative border-orange-300 text-orange-600 hover:bg-orange-50 flex items-center space-x-2 px-3 py-2">
             <ShoppingCart className="h-5 w-5" />
