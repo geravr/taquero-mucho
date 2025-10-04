@@ -60,7 +60,7 @@ export default function Menu() {
       </section>
 
       {/* Contenedor Principal del Menú */}
-      <div className="bg-orange-50 py-20">
+      <div className="bg-orange-50 py-20" id="dishes">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Sección: Tacos */}
@@ -144,7 +144,7 @@ export default function Menu() {
         titulo="¿Listo para ordenar?"
         parrafo="Haz tu pedido por WhatsApp y disfruta del auténtico sabor del Abuelo en casa."
         textoBoton="Pedir Ahora"
-        enlaceBoton="https://wa.me/523781421812?text=Hola%20quiero%20pedir%20en%20Taquer%C3%ADa%20del%20Abuelo"
+        enlaceBoton="#dishes"
       />
 
       <Footer navItems={navItems} />
