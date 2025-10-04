@@ -41,20 +41,20 @@ export function Navbar({ navItems }: NavbarProps) {
   const whatsappLink = "https://wa.me/523331234567?text=Hola%20quiero%20pedir%20en%20Taquer%C3%ADa%20del%20Abuelo";
 
   return (
-    <nav className="bg-white shadow-lg border-b border-orange-100 z-50">
+    <nav className="bg-white shadow-lg border-b border-orange-100 z-50 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo a la izquierda, con un toque sutil de naranja */}
-          <Link href="/" className="flex items-center group -mt-10">
-            <div className="relative">
+          <Link href="/" className="flex items-end group">
+            <div className="relative -mb-20">
               <Image
                 src="/logo-taqueria.png"
                 alt="Taquería del Abuelo"
-                width={240}
-                height={240}
-                className="h-20 w-auto rounded-full object-contain shadow-md transition-transform group-hover:scale-105"
+                width={480}
+                height={480}
+                className="h-40 w-auto rounded-full object-contain shadow-md transition-transform group-hover:scale-105"
               />
-              <div className="absolute -bottom-1 -right-1 w-2 h-2 bg-orange-600 rounded-full animate-pulse"></div>
+              <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-orange-600 rounded-full animate-pulse"></div>
             </div>
           </Link>
 
