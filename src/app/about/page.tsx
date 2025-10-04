@@ -21,7 +21,7 @@ export default function About() {
   ];
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen pt-16">
       <Navbar navItems={navItems} />
       
       {/* EncabezadoDePagina */}

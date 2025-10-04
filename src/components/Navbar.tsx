@@ -50,16 +50,16 @@ export function Navbar({ navItems }: NavbarProps) {
 
   const whatsappLink = "https://wa.me/523331234567?text=Hola%20quiero%20pedir%20en%20Taquer%C3%ADa%20del%20Abuelo";
 
-  const navClasses = `sticky top-0 z-50 transition-all duration-300 ease-in-out ${
+  const navClasses = `fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out ${
     isScrolled
       ? "bg-white shadow-lg border-b border-orange-100"
       : "bg-transparent"
-  } relative overflow-visible`;
+  } relative overflow-visible h-16`;
 
   return (
     <nav className={navClasses}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 relative">
+        <div className="flex justify-between items-center h-full relative">
           {/* Logo a la izquierda, con un toque sutil de naranja */}
           <Link href="/" className="flex items-end group relative z-10">
             <div className={`relative ${isScrolled ? "-mb-16" : "-mb-8"} bg-white rounded-full p-1 shadow-md transition-all duration-300`}>
