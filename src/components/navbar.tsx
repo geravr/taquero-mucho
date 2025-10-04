@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 import { Taco } from 'lucide-react';
 
 interface NavLink {
@@ -58,11 +57,14 @@ export const Navbar: React.FC<NavbarProps> = ({ navLinks }) => {
             </div>
           </div>
           <div className="hidden md:block">
-            <Button asChild>
-              <a href="https://wa.me/521234567890" target="_blank" rel="noopener noreferrer">
-                Pide por WhatsApp
-              </a>
-            </Button>
+            <a 
+              href="https://wa.me/521234567890" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="px-4 py-2 bg-primary text-primary-foreground text-sm font-medium rounded-md hover:bg-primary/90 transition-colors"
+            >
+              Pide por WhatsApp
+            </a>
           </div>
         </div>
       </div>
