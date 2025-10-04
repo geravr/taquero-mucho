@@ -8,22 +8,22 @@ interface FooterProps {
 
 export function Footer({ navItems }: FooterProps) {
   return (
-    <footer className="bg-gray-900 text-white py-12">
+    <footer className="bg-gray-900 text-white py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <Link href="/" className="text-2xl font-bold text-orange-600 mb-4 md:mb-0">
+        <div className="flex flex-col md:flex-row justify-center md:justify-between items-center gap-6 md:gap-0">
+          <Link href="/" className="text-xl md:text-2xl font-bold text-orange-600">
             Taquería del Abuelo
           </Link>
-          <ul className="flex space-x-8 mb-4 md:mb-0">
+          <ul className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-8 text-center">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="text-gray-300 hover:text-white transition-colors">
+                <Link href={item.href} className="text-gray-300 hover:text-white transition-colors text-sm md:text-base">
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="text-sm text-gray-400">
+          <p className="text-sm text-gray-400 text-center order-first md:order-last">
             © 2025 Taquería del Abuelo. Todos los derechos reservados.
           </p>
         </div>
