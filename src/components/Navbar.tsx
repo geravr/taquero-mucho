@@ -43,16 +43,16 @@ export function Navbar({ navItems }: NavbarProps) {
   return (
     <nav className="bg-white shadow-lg border-b border-orange-100 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20"> {/* Aumentado de h-16 a h-20 para más espacio */}
-          {/* Logo a la izquierda, más grande y centrado con padding */}
-          <Link href="/" className="flex items-center group py-1"> {/* Padding vertical para centrado */}
+        <div className="flex justify-between items-center h-16">
+          {/* Logo a la izquierda, con un toque sutil de naranja */}
+          <Link href="/" className="flex items-center group">
             <div className="relative">
               <Image
                 src="/logo-taqueria.png"
                 alt="Taquería del Abuelo"
                 width={120}
                 height={120}
-                className="h-12 w-auto lg:h-14 rounded-full object-contain shadow-md transition-transform group-hover:scale-105" {/* h-12 base, h-14 en lg+ para más impacto */}
+                className="h-10 w-auto rounded-full object-contain shadow-md transition-transform group-hover:scale-105"
               />
               <div className="absolute -bottom-1 -right-1 w-2 h-2 bg-orange-600 rounded-full animate-pulse"></div>
             </div>
@@ -98,7 +98,7 @@ export function Navbar({ navItems }: NavbarProps) {
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-white border-l-orange-100">
               <div className="flex flex-col h-full">
-                {/* Header del sheet con logo pequeño (ajustado para móvil) */}
+                {/* Header del sheet con logo pequeño */}
                 <div className="p-4 border-b border-gray-200 flex items-center space-x-3">
                   <Image
                     src="/logo-taqueria.png"
