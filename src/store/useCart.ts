@@ -12,15 +12,18 @@ interface CartItem {
 
 interface CartState {
   cart: CartItem[];
+  isCartOpen: boolean;
   addItem: (item: Omit<CartItem, "id">) => void;
   updateQuantity: (id: string, quantity: number) => void;
   updateComments: (id: string, comments: string) => void;
   removeItem: (id: string) => void;
   clearCart: () => void;
+  setCartOpen: (open: boolean) => void;
 }
 
 export const useCart = create<CartState>((set) => ({
   cart: [],
+  isCartOpen: false,
   addItem: (newItem) =>
     set((state) => {
       const existingIndex = state.cart.findIndex((item) => item.name === newItem.name);
@@ -54,4 +57,5 @@ export const useCart = create<CartState>((set) => ({
       cart: state.cart.filter((item) => item.id !== id),
     })),
   clearCart: () => set({ cart: [] }),
+  setCartOpen: (open) => set({ isCartOpen: open }),
 }));
