@@ -42,7 +42,7 @@ export function CartSheet() {
       return;
     }
 
-    const whatsappNumber = "523331234567";
+    const whatsappNumber = "523781421812";
     const message = `Hola, quiero hacer un pedido en Taquería del Abuelo:\n\n` +
       cart.map(item => 
         `- ${item.name} x ${item.quantity} ${item.comments ? `(${item.comments})` : ''} - ${item.price}`

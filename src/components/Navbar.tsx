@@ -39,7 +39,7 @@ export function Navbar({ navItems }: NavbarProps) {
     }`;
   };
 
-  const whatsappLink = "https://wa.me/523331234567?text=Hola%20quiero%20pedir%20en%20Taquer%C3%ADa%20del%20Abuelo";
+  const whatsappLink = "https://wa.me/523781421812?text=Hola%20quiero%20pedir%20en%20Taquer%C3%ADa%20del%20Abuelo";
 
   return (
     <nav className="bg-white shadow-lg border-b border-orange-100 z-50 relative overflow-visible">

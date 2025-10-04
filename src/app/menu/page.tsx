@@ -144,7 +144,7 @@ export default function Menu() {
         titulo="¿Listo para ordenar?"
         parrafo="Haz tu pedido por WhatsApp y disfruta del auténtico sabor del Abuelo en casa."
         textoBoton="Pedir Ahora"
-        enlaceBoton="https://wa.me/523331234567?text=Hola%20quiero%20pedir%20en%20Taquer%C3%ADa%20del%20Abuelo"
+        enlaceBoton="https://wa.me/523781421812?text=Hola%20quiero%20pedir%20en%20Taquer%C3%ADa%20del%20Abuelo"
       />
 
       <Footer navItems={navItems} />
