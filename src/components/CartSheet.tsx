@@ -98,7 +98,10 @@ export function CartSheet() {
             )}
           </Button>
         </SheetTrigger>
-        <SheetContent className="w-[350px] sm:w-[450px] p-0">
+        <SheetContent
+          className="w-[350px] sm:w-[450px] p-0"
+          onCloseAutoFocus={(e) => e.preventDefault()}
+        >
           <SheetHeader className="p-4 border-b">
             <SheetTitle>Tu Carrito ({cartCount} items)</SheetTitle>
             <SheetDescription>Revisa y actualiza tu pedido.</SheetDescription>
