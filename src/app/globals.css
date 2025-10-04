@@ -7,21 +7,21 @@
 @layer base {
   :root {
 
-    --background: 30 20% 97%;
+    --background: 0 0% 100%;
 
-    --foreground: 20 3% 17%;
+    --foreground: 0 0% 3.9%;
 
-    --card: 30 20% 97%;
+    --card: 0 0% 100%;
 
-    --card-foreground: 20 3% 17%;
+    --card-foreground: 0 0% 3.9%;
 
-    --popover: 30 20% 97%;
+    --popover: 0 0% 100%;
 
-    --popover-foreground: 20 3% 17%;
+    --popover-foreground: 0 0% 3.9%;
 
-    --primary: 16 78% 58%;
+    --primary: 0 0% 9%;
 
-    --primary-foreground: 0 0% 100%;
+    --primary-foreground: 0 0% 98%;
 
     --secondary: 0 0% 96.1%;
 
@@ -43,7 +43,7 @@
 
     --input: 0 0% 89.8%;
 
-    --ring: 16 78% 58%;
+    --ring: 0 0% 3.9%;
 
     --chart-1: 12 76% 61%;
 
