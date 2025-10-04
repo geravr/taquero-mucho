@@ -50,7 +50,7 @@ export function Navbar({ navItems }: NavbarProps) {
 
   const whatsappLink = "https://wa.me/523331234567?text=Hola%20quiero%20pedir%20en%20Taquer%C3%ADa%20del%20Abuelo";
 
-  const navClasses = `fixed top-0 z-50 transition-all duration-300 ease-in-out ${
+  const navClasses = `sticky top-0 z-50 transition-all duration-300 ease-in-out ${
     isScrolled
       ? "bg-white shadow-lg border-b border-orange-100"
       : "bg-transparent"
