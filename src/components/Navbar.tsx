@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -45,15 +46,19 @@ export function Navbar({ navItems }: NavbarProps) {
     return `${navTextClasses} ${isActive ? 'text-orange-600 underline underline-offset-4' : 'text-black hover:text-orange-600'}`;
   };
 
-  // Logo siempre en naranja para consistencia
-  const logoClasses = "text-2xl font-bold text-orange-600 transition-colors";
-
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white shadow-md" : "bg-white/20"}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className={`${logoClasses}`} onClick={closeMobileMenu}>
-            Taquería del Abuelo
+          {/* Logo como imagen redonda */}
+          <Link href="/" className="flex items-center" onClick={closeMobileMenu}>
+            <Image
+              src="/logo-taqueria.png"
+              alt="Taquería del Abuelo"
+              width={120}
+              height={120}
+              className="h-10 w-auto rounded-full object-contain shadow-md"
+            />
           </Link>
 
           {/* Menú de navegación para desktop */}
