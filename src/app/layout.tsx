@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { GeistSans, GeistMono } from "geist/font/sans"; // Cambiado a geist/font para Sans y Mono
+import { GeistSans, GeistMono } from "geist/font/sans"; // Importación correcta original para Geist
 import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
