@@ -24,10 +24,9 @@ const addressSchema = z.object({
 type AddressFormData = z.infer<typeof addressSchema>;
 
 export function CartSheet() {
-  const [open, setOpen] = useState(false);
   const [addressDialogOpen, setAddressDialogOpen] = useState(false);
   const pathname = usePathname();
-  const { cart, updateQuantity, updateComments, removeItem, clearCart } = useCart();
+  const { cart, updateQuantity, updateComments, removeItem, clearCart, openCart, setOpenCart } = useCart();
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   const addressForm = useForm<AddressFormData>({
@@ -55,7 +54,7 @@ export function CartSheet() {
   const handleClearCart = () => {
     clearCart();
     toast.info("Carrito vaciado");
-    setOpen(false);
+    setOpenCart(false);
   };
 
   const handleOrder = () => {
@@ -82,12 +81,12 @@ export function CartSheet() {
     toast.success("¡Pedido enviado a WhatsApp!");
     addressForm.reset();
     setAddressDialogOpen(false);
-    setOpen(false); // Close the cart sheet after sending
+    setOpenCart(false); // Close the cart sheet after sending
   };
 
   return (
     <>
-      <Sheet open={open} onOpenChange={setOpen}>
+      <Sheet open={openCart} onOpenChange={setOpenCart}>
         <SheetTrigger asChild>
           <Button variant="outline" className="relative border-orange-300 text-orange-600 hover:bg-orange-50 flex items-center space-x-2 px-3 py-2">
             <ShoppingCart className="h-5 w-5" />
@@ -112,7 +111,7 @@ export function CartSheet() {
                   <Button 
                     variant="outline" 
                     className="border-orange-300 text-orange-600 hover:bg-orange-50"
-                    onClick={() => setOpen(false)}
+                    onClick={() => setOpenCart(false)}
                   >
                     <ForkKnife className="h-4 w-4 mr-2" />
                     Ver Menú

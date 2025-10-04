@@ -17,6 +17,8 @@ interface CartState {
   updateComments: (id: string, comments: string) => void;
   removeItem: (id: string) => void;
   clearCart: () => void;
+  openCart: boolean;
+  setOpenCart: (open: boolean) => void;
 }
 
 export const useCart = create<CartState>((set) => ({
@@ -54,4 +56,6 @@ export const useCart = create<CartState>((set) => ({
       cart: state.cart.filter((item) => item.id !== id),
     })),
   clearCart: () => set({ cart: [] }),
+  openCart: false,
+  setOpenCart: (open) => set({ openCart: open }),
 }));
