@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 
@@ -15,6 +16,7 @@ interface NavbarProps {
 }
 
 export function Navbar({ navItems }: NavbarProps) {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -34,8 +36,14 @@ export function Navbar({ navItems }: NavbarProps) {
     setIsMobileMenuOpen(false);
   };
 
-  // Labels del menú siempre en negro para consistencia
-  const navTextClasses = "text-black hover:text-orange-600 transition-colors";
+  // Labels del menú base
+  const navTextClasses = "transition-colors";
+
+  // Clases para active: color naranja y underline
+  const getNavLinkClasses = (href: string) => {
+    const isActive = pathname === href;
+    return `${navTextClasses} ${isActive ? 'text-orange-600 underline underline-offset-4' : 'text-black hover:text-orange-600'}`;
+  };
 
   // Logo siempre en naranja para consistencia
   const logoClasses = "text-2xl font-bold text-orange-600 transition-colors";
@@ -52,7 +60,7 @@ export function Navbar({ navItems }: NavbarProps) {
           <ul className="hidden md:flex space-x-8">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={`${navTextClasses}`} onClick={closeMobileMenu}>
+                <Link href={item.href} className={getNavLinkClasses(item.href)} onClick={closeMobileMenu}>
                   {item.label}
                 </Link>
               </li>
@@ -85,7 +93,7 @@ export function Navbar({ navItems }: NavbarProps) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`${navTextClasses} py-2 block`}
+                    className={`${getNavLinkClasses(item.href)} py-2 block`}
                     onClick={closeMobileMenu}
                   >
                     {item.label}
