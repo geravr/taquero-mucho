@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { ShoppingCart, Trash2, X } from "lucide-react";
+import { ShoppingCart, Trash2 } from "lucide-react";
 import { useCart } from "@/store/useCart";
 import { toast } from "sonner";
 
@@ -14,6 +14,14 @@ export function CartSheet() {
   const [open, setOpen] = useState(false);
   const { cart, updateQuantity, updateComments, removeItem, clearCart } = useCart();
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  const parsePrice = (priceStr: string): number => {
+    // Extract numeric value from price string (handles single prices or first in range)
+    const match = priceStr.match(/\$(\d+(?:\.\d+)?)/);
+    return match ? parseFloat(match[1]) : 0;
+  };
+
+  const total = cart.reduce((sum, item) => sum + (parsePrice(item.price) * item.quantity), 0);
 
   const handleQuantityChange = (id: string, quantity: number) => {
     updateQuantity(id, quantity);
@@ -40,66 +48,73 @@ export function CartSheet() {
           )}
         </Button>
       </SheetTrigger>
-      <SheetContent className="w-[400px] sm:w-[500px]">
-        <SheetHeader>
+      <SheetContent className="w-[350px] sm:w-[450px] p-0">
+        <SheetHeader className="p-4 border-b">
           <SheetTitle>Tu Carrito ({cartCount} items)</SheetTitle>
-          <SheetDescription>
-            Revisa y actualiza tu pedido.
-          </SheetDescription>
+          <SheetDescription>Revisa y actualiza tu pedido.</SheetDescription>
         </SheetHeader>
-        <div className="space-y-4 py-4">
+        <div className="p-4 space-y-3 max-h-[60vh] overflow-y-auto">
           {cart.length === 0 ? (
-            <p className="text-center text-gray-500">Tu carrito está vacío.</p>
+            <p className="text-center text-gray-500 py-8">Tu carrito está vacío.</p>
           ) : (
-            <>
-              {cart.map((item) => (
-                <div key={item.id} className="border rounded-lg p-4 space-y-3">
-                  <div className="flex justify-between items-start">
-                    <div className="flex-1">
-                      <h4 className="font-semibold text-gray-800">{item.name}</h4>
-                      <p className="text-sm text-gray-600">Precio: {item.price}</p>
-                      {item.comments && <p className="text-sm text-gray-500 italic">Comentarios: {item.comments}</p>}
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => removeItem(item.id)}
-                      className="text-red-600 hover:text-red-800"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
+            cart.map((item) => (
+              <div key={item.id} className="border rounded-md p-3 space-y-2 bg-gray-50">
+                <div className="flex justify-between items-start mb-2">
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-semibold text-gray-800 truncate">{item.name}</h4>
+                    <p className="text-xs text-gray-600">Precio: {item.price}</p>
+                    {item.comments && <p className="text-xs text-gray-500 italic line-clamp-1">{item.comments}</p>}
                   </div>
-                  <div className="space-y-2">
-                    <Label>Cantidad</Label>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => removeItem(item.id)}
+                    className="text-red-600 hover:text-red-800 h-6 w-6 p-0 ml-2"
+                  >
+                    <Trash2 className="h-3 w-3" />
+                  </Button>
+                </div>
+                <div className="flex items-end space-x-2">
+                  <div className="flex-1 space-y-1">
+                    <Label className="text-xs">Cantidad</Label>
                     <Input
                       type="number"
                       min="0"
                       value={item.quantity}
                       onChange={(e) => handleQuantityChange(item.id, Number(e.target.value))}
-                      className="w-20"
+                      className="h-8 text-sm w-full"
                     />
                   </div>
-                  <div className="space-y-2">
-                    <Label>Comentarios</Label>
+                  <div className="flex-1 space-y-1">
+                    <Label className="text-xs">Comentarios</Label>
                     <Textarea
                       value={item.comments}
                       onChange={(e) => updateComments(item.id, e.target.value)}
-                      placeholder="Actualiza comentarios..."
-                      className="w-full"
+                      placeholder="Actualiza..."
+                      className="h-16 text-sm resize-none"
                     />
                   </div>
                 </div>
-              ))}
-              <Button
-                variant="outline"
-                className="w-full"
-                onClick={handleClearCart}
-                disabled={cart.length === 0}
-              >
-                Vaciar Carrito
-              </Button>
-            </>
+              </div>
+            ))
           )}
+          {cart.length > 0 && (
+            <Button
+              variant="outline"
+              className="w-full text-sm"
+              onClick={handleClearCart}
+            >
+              Vaciar Carrito
+            </Button>
+          )}
+        </div>
+        <div className="p-4 border-t bg-gray-50">
+          <div className="text-right space-y-2">
+            <div className="flex justify-between text-sm">
+              <span>Total:</span>
+              <span className="font-bold text-orange-600">${total.toFixed(2)}</span>
+            </div>
+          </div>
         </div>
       </SheetContent>
     </Sheet>
