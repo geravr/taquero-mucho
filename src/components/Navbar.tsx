@@ -62,7 +62,7 @@ export function Navbar({ navItems }: NavbarProps) {
         <div className="flex justify-between items-center h-16 relative">
           {/* Logo a la izquierda, con un toque sutil de naranja */}
           <Link href="/" className="flex items-end group relative z-10">
-            <div className={`relative ${isScrolled ? "-mb-16" : "-mb-8"} bg-white rounded-full p-1 shadow-md transition-all duration-300`}>
+            <div className={`relative ${isScrolled ? "-mb-16" : "-mb-8"} ${isScrolled ? "bg-white shadow-md" : "bg-transparent"} rounded-full p-1 transition-all duration-300`}>
               <Image
                 src="/logo-taqueria.png"
                 alt="Taquería del Abuelo"
