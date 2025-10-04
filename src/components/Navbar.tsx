@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -20,6 +20,16 @@ interface NavbarProps {
 
 export function Navbar({ navItems }: NavbarProps) {
   const pathname = usePathname();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Configuración de items con íconos temáticos (sorprendente toque visual)
   const fullNavItems: NavItem[] = [
@@ -40,19 +50,25 @@ export function Navbar({ navItems }: NavbarProps) {
 
   const whatsappLink = "https://wa.me/523331234567?text=Hola%20quiero%20pedir%20en%20Taquer%C3%ADa%20del%20Abuelo";
 
+  const navClasses = `sticky top-0 z-50 transition-all duration-300 ease-in-out ${
+    isScrolled
+      ? "bg-white shadow-lg border-b border-orange-100"
+      : "bg-transparent"
+  } relative overflow-visible`;
+
   return (
-    <nav className="bg-white shadow-lg border-b border-orange-100 z-50 relative overflow-visible">
+    <nav className={navClasses}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 relative">
           {/* Logo a la izquierda, con un toque sutil de naranja */}
           <Link href="/" className="flex items-end group relative z-10">
-            <div className="relative -mb-16 bg-white rounded-full p-1 shadow-md">
+            <div className={`relative ${isScrolled ? "-mb-16" : "-mb-8"} bg-white rounded-full p-1 shadow-md transition-all duration-300`}>
               <Image
                 src="/logo-taqueria.png"
                 alt="Taquería del Abuelo"
                 width={336}
                 height={336}
-                className="h-28 w-auto rounded-full object-contain transition-transform group-hover:scale-105"
+                className={`h-${isScrolled ? "28" : "20"} w-auto rounded-full object-contain transition-transform group-hover:scale-105`}
               />
             </div>
           </Link>
@@ -76,11 +92,15 @@ export function Navbar({ navItems }: NavbarProps) {
           <Button
             asChild
             variant="default"
-            className="bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white shadow-lg hidden md:flex items-center space-x-2 px-4 py-2 transition-all duration-300 hover:scale-105"
+            className={`${
+              isScrolled
+                ? "bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white shadow-lg"
+                : "bg-transparent text-white border border-white/20 hover:bg-white/10"
+            } hidden md:flex items-center space-x-2 px-4 py-2 transition-all duration-300 hover:scale-105`}
           >
             <Link href={whatsappLink} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="h-5 w-5" />
-              <span>WhatsApp</span>
+              <span className={isScrolled ? "" : "hidden sm:inline"}>WhatsApp</span>
             </Link>
           </Button>
 
@@ -90,12 +110,18 @@ export function Navbar({ navItems }: NavbarProps) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden text-orange-600 hover:bg-orange-50 border border-orange-200"
+                className={`md:hidden transition-all duration-300 ${
+                  isScrolled
+                    ? "text-orange-600 hover:bg-orange-50 border border-orange-200"
+                    : "text-white hover:bg-white/10 border border-white/20"
+                }`}
               >
                 <ForkKnife className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-white border-l-orange-100">
+            <SheetContent side="right" className={`w-[300px] sm:w-[400px] transition-all duration-300 ${
+              isScrolled ? "bg-white border-l-orange-100" : "bg-white/95 backdrop-blur-sm border-l-orange-100"
+            }`}>
               <div className="flex flex-col h-full">
                 {/* Header del sheet con logo pequeño */}
                 <div className="p-4 border-b border-gray-200 flex items-center space-x-3">
