@@ -3,6 +3,7 @@
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CTA } from "@/components/CTA";
+import { AddToCartDialog } from "@/components/AddToCartDialog";
 
 const navItems = [
   { label: "Inicio", href: "/" },
@@ -73,7 +74,10 @@ export default function Menu() {
                       <h3 className="text-2xl font-semibold text-gray-800 mb-2">{taco.nombre}</h3>
                       <p className="text-gray-600">{taco.descripcion}</p>
                     </div>
-                    <span className="text-2xl font-bold text-orange-600 ml-4">{taco.precio}</span>
+                    <div className="text-right ml-4 space-y-2">
+                      <span className="text-2xl font-bold text-orange-600 block">{taco.precio}</span>
+                      <AddToCartDialog name={taco.nombre} price={taco.precio} />
+                    </div>
                   </div>
                 </div>
               ))}
@@ -89,8 +93,11 @@ export default function Menu() {
                 <div className="space-y-4">
                   {ordenes.map((orden, index) => (
                     <div key={index} className="flex justify-between items-center bg-white p-4 rounded-lg shadow-sm">
-                      <span className="text-lg font-medium text-gray-800">{orden.nombre}</span>
-                      <span className="text-xl font-bold text-orange-600">{orden.precio}</span>
+                      <span className="text-lg font-medium text-gray-800 flex-1">{orden.nombre}</span>
+                      <div className="text-right space-y-2">
+                        <span className="text-xl font-bold text-orange-600 block">{orden.precio}</span>
+                        <AddToCartDialog name={orden.nombre} price={orden.precio} />
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -100,8 +107,11 @@ export default function Menu() {
                 <div className="space-y-4">
                   {mediasOrdenes.map((media, index) => (
                     <div key={index} className="flex justify-between items-center bg-white p-4 rounded-lg shadow-sm">
-                      <span className="text-lg font-medium text-gray-800">{media.nombre}</span>
-                      <span className="text-xl font-bold text-orange-600">{media.precio}</span>
+                      <span className="text-lg font-medium text-gray-800 flex-1">{media.nombre}</span>
+                      <div className="text-right space-y-2">
+                        <span className="text-xl font-bold text-orange-600 block">{media.precio}</span>
+                        <AddToCartDialog name={media.nombre} price={media.precio} />
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -115,8 +125,11 @@ export default function Menu() {
             <div className="space-y-4">
               {bebidas.map((bebida, index) => (
                 <div key={index} className="flex justify-between items-center bg-white p-4 rounded-lg shadow-sm">
-                  <span className="text-lg font-medium text-gray-800">{bebida.nombre}</span>
-                  <span className="text-xl font-bold text-orange-600">{bebida.precio}</span>
+                  <span className="text-lg font-medium text-gray-800 flex-1">{bebida.nombre}</span>
+                  <div className="text-right space-y-2">
+                    <span className="text-xl font-bold text-orange-600 block">{bebida.precio}</span>
+                    <AddToCartDialog name={bebida.nombre} price={bebida.precio} />
+                  </div>
                 </div>
               ))}
             </div>

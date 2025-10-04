@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Home, Users, ForkKnife, Phone, MessageCircle } from "lucide-react";
+import { CartSheet } from "@/components/CartSheet";
 
 interface NavItem {
   label: string;
@@ -72,17 +73,20 @@ export function Navbar({ navItems }: NavbarProps) {
             })}
           </ul>
 
-          {/* Botón WhatsApp desktop: Ícono + texto, con animación */}
-          <Button
-            asChild
-            variant="default"
-            className="bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white shadow-lg hidden md:flex items-center space-x-2 px-4 py-2 transition-all duration-300 hover:scale-105"
-          >
-            <Link href={whatsappLink} target="_blank" rel="noopener noreferrer">
-              <MessageCircle className="h-5 w-5" />
-              <span>WhatsApp</span>
-            </Link>
-          </Button>
+          {/* Contenedor para botones desktop: WhatsApp y Carrito */}
+          <div className="hidden md:flex items-center space-x-2">
+            <Button
+              asChild
+              variant="default"
+              className="bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white shadow-lg items-center space-x-2 px-4 py-2 transition-all duration-300 hover:scale-105"
+            >
+              <Link href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="h-5 w-5" />
+                <span>WhatsApp</span>
+              </Link>
+            </Button>
+            <CartSheet />
+          </div>
 
           {/* Trigger para menú móvil: Ícono hamburguesa con naranja */}
           <Sheet>
@@ -128,8 +132,8 @@ export function Navbar({ navItems }: NavbarProps) {
                   })}
                 </ul>
 
-                {/* Botón WhatsApp en la parte inferior del sheet */}
-                <div className="p-4 border-t border-gray-200">
+                {/* Botones en la parte inferior del sheet: WhatsApp y Carrito */}
+                <div className="p-4 border-t border-gray-200 space-y-2">
                   <Button
                     asChild
                     variant="default"
@@ -140,6 +144,7 @@ export function Navbar({ navItems }: NavbarProps) {
                       Pedir por WhatsApp
                     </Link>
                   </Button>
+                  <CartSheet />
                 </div>
               </div>
             </SheetContent>
