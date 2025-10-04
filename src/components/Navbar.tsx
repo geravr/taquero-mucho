@@ -26,7 +26,7 @@ export function Navbar({ navItems }: NavbarProps) {
   }, []);
 
   const navTextClasses = isScrolled 
-    ? "text-gray-700 hover:text-orange-600" 
+    ? "text-black hover:text-orange-600" 
     : "text-white hover:text-orange-300";
 
   const logoClasses = isScrolled 
