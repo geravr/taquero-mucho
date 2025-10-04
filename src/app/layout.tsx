@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "geist/font/sans";
+import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
@@ -25,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${Geist.variable} ${GeistMono.variable} antialiased`}
+        className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}
       >
         <Navbar navLinks={navLinks} />
         <main>{children}</main>
