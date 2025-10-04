@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -23,8 +24,7 @@ const addressSchema = z.object({
 type AddressFormData = z.infer<typeof addressSchema>;
 
 export function CartSheet() {
-  const isCartOpen = useCart((state) => state.isCartOpen);
-  const setCartOpen = useCart((state) => state.setCartOpen);
+  const [open, setOpen] = useState(false);
   const [addressDialogOpen, setAddressDialogOpen] = useState(false);
   const pathname = usePathname();
   const { cart, updateQuantity, updateComments, removeItem, clearCart } = useCart();
@@ -55,7 +55,7 @@ export function CartSheet() {
   const handleClearCart = () => {
     clearCart();
     toast.info("Carrito vaciado");
-    setCartOpen(false);
+    setOpen(false);
   };
 
   const handleOrder = () => {
@@ -82,12 +82,12 @@ export function CartSheet() {
     toast.success("¡Pedido enviado a WhatsApp!");
     addressForm.reset();
     setAddressDialogOpen(false);
-    setCartOpen(false); // Close the cart sheet after sending
+    setOpen(false); // Close the cart sheet after sending
   };
 
   return (
     <>
-      <Sheet open={isCartOpen} onOpenChange={setCartOpen}>
+      <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
           <Button variant="outline" className="relative border-orange-300 text-orange-600 hover:bg-orange-50 flex items-center space-x-2 px-3 py-2">
             <ShoppingCart className="h-5 w-5" />
@@ -112,7 +112,7 @@ export function CartSheet() {
                   <Button 
                     variant="outline" 
                     className="border-orange-300 text-orange-600 hover:bg-orange-50"
-                    onClick={() => setCartOpen(false)}
+                    onClick={() => setOpen(false)}
                   >
                     <ForkKnife className="h-4 w-4 mr-2" />
                     Ver Menú

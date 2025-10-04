@@ -11,6 +11,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
+import { useToast } from "@/components/ui/use-toast"; // Asumiendo que existe o usar Sonner directamente
+import { Toaster } from "@/components/ui/sonner"; // Usando Sonner para toasts
 import { toast } from "sonner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 
@@ -48,6 +50,7 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen">
+      <Toaster /> {/* Para mostrar toasts de Sonner */}
       <Navbar navItems={navItems} />
       
       {/* EncabezadoDePagina */}
