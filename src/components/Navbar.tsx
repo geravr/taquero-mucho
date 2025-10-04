@@ -52,7 +52,7 @@ export function Navbar({ navItems }: NavbarProps) {
         <div className="flex justify-between items-center h-20">
           {/* Logo en contenedor cuadrado con esquinas redondeadas y bg-white */}
           <Link href="/" className="flex items-center" onClick={closeMobileMenu}>
-            <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center shadow-md p-1">
+            <div className="w-20 h-20 bg-white rounded-lg flex items-center justify-center shadow-md p-1 translate-y-2">
               <Image
                 src="/logo-taqueria.png"
                 alt="Taquería del Abuelo"
