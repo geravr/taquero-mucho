@@ -5,9 +5,6 @@ import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
-const geistSans = Geist;
-const geistMono = GeistMono;
-
 export const metadata: Metadata = {
   title: "Taquería del Abuelo",
   description: "El auténtico sabor de México, directo al corazón.",
@@ -28,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${Geist.variable} ${GeistMono.variable} antialiased`}
       >
         <Navbar navLinks={navLinks} />
         <main>{children}</main>
