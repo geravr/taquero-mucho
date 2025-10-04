@@ -70,7 +70,7 @@ export function Navbar({ navItems }: NavbarProps) {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="md:hidden bg-white shadow-sm"
             onClick={toggleMobileMenu}
           >
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -79,7 +79,7 @@ export function Navbar({ navItems }: NavbarProps) {
 
         {/* Menú móvil dropdown */}
         {isMobileMenuOpen && (
-          <div className="md:hidden bg-white border-t border-gray-200 shadow-lg">
+          <div className="md:hidden bg-white border-t border-gray-200 shadow-lg animate-in slide-in-from-top-2 duration-300">
             <ul className="flex flex-col space-y-4 p-4">
               {navItems.map((item) => (
                 <li key={item.href}>
