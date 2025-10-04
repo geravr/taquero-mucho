@@ -46,7 +46,7 @@ export function Navbar({ navItems }: NavbarProps) {
         <div className="flex justify-between items-center h-16">
           {/* Logo a la izquierda, con un toque sutil de naranja */}
           <Link href="/" className="flex items-end group">
-            <div className="relative -mb-14 bg-white rounded-full p-2">
+            <div className="relative -mb-14 bg-white rounded-full p-1">
               <Image
                 src="/logo-taqueria.png"
                 alt="Taquería del Abuelo"
