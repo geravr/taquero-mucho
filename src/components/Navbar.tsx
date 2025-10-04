@@ -57,7 +57,7 @@ export function Navbar({ navItems }: NavbarProps) {
               alt="Taquería del Abuelo"
               width={120}
               height={120}
-              className="h-10 w-auto rounded-full object-contain shadow-md"
+              className="h-12 w-auto rounded-full object-contain shadow-md"
             />
           </Link>
 
