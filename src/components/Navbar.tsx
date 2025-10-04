@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
 
 interface NavItem {
   label: string;
@@ -15,6 +16,7 @@ interface NavbarProps {
 
 export function Navbar({ navItems }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,6 +25,14 @@ export function Navbar({ navItems }: NavbarProps) {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
 
   // Labels del menú siempre en negro para consistencia
   const navTextClasses = "text-black hover:text-orange-600 transition-colors";
@@ -34,24 +44,69 @@ export function Navbar({ navItems }: NavbarProps) {
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? "bg-white shadow-md" : "bg-white/20"}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          <Link href="/" className={`${logoClasses}`}>
+          <Link href="/" className={`${logoClasses}`} onClick={closeMobileMenu}>
             Taquería del Abuelo
           </Link>
+
+          {/* Menú de navegación para desktop */}
           <ul className="hidden md:flex space-x-8">
             {navItems.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className={`${navTextClasses}`}>
+                <Link href={item.href} className={`${navTextClasses}`} onClick={closeMobileMenu}>
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
+
+          {/* Botón WhatsApp para desktop */}
           <Button asChild variant="default" className="bg-orange-600 hover:bg-orange-700 hidden md:block">
             <Link href="https://wa.me/523331234567?text=Hola%20quiero%20pedir%20en%20Taquer%C3%ADa%20del%20Abuelo" target="_blank" rel="noopener noreferrer">
               Pide por WhatsApp
             </Link>
           </Button>
+
+          {/* Botón hamburguesa para móvil */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            onClick={toggleMobileMenu}
+          >
+            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </Button>
         </div>
+
+        {/* Menú móvil dropdown */}
+        {isMobileMenuOpen && (
+          <div className="md:hidden bg-white border-t border-gray-200 shadow-lg">
+            <ul className="flex flex-col space-y-4 p-4">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={`${navTextClasses} py-2 block`}
+                    onClick={closeMobileMenu}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+              <li className="pt-2 border-t border-gray-200">
+                <Button
+                  asChild
+                  variant="default"
+                  className="w-full bg-orange-600 hover:bg-orange-700"
+                  onClick={closeMobileMenu}
+                >
+                  <Link href="https://wa.me/523331234567?text=Hola%20quiero%20pedir%20en%20Taquer%C3%ADa%20del%20Abuelo" target="_blank" rel="noopener noreferrer">
+                    Pide por WhatsApp
+                  </Link>
+                </Button>
+              </li>
+            </ul>
+          </div>
+        )}
       </div>
     </nav>
   );
