@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { ShoppingCart, Trash2, MessageCircle, Menu } from "lucide-react";
+import { ShoppingCart, Trash2, MessageCircle, ForkKnife } from "lucide-react";
 import Link from "next/link";
 import { useCart } from "@/store/useCart";
 import { toast } from "sonner";
@@ -81,7 +81,7 @@ export function CartSheet() {
               <p className="text-gray-500">Tu carrito está vacío.</p>
               <Button asChild variant="outline" className="border-orange-300 text-orange-600 hover:bg-orange-50">
                 <Link href="/menu">
-                  <Menu className="h-4 w-4 mr-2" />
+                  <ForkKnife className="h-4 w-4 mr-2" />
                   Ver Menú
                 </Link>
               </Button>
