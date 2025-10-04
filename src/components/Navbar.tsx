@@ -39,8 +39,6 @@ export function Navbar({ navItems }: NavbarProps) {
     }`;
   };
 
-  const whatsappLink = "https://wa.me/523781421812?text=Hola%20quiero%20pedir%20en%20Taquer%C3%ADa%20del%20Abuelo";
-
   return (
     <nav className="bg-white shadow-lg border-b border-orange-100 z-50 relative overflow-visible">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -73,18 +71,8 @@ export function Navbar({ navItems }: NavbarProps) {
             })}
           </ul>
 
-          {/* Contenedor para botones desktop: WhatsApp y Carrito */}
+          {/* Contenedor para botones desktop: Solo Carrito ahora */}
           <div className="hidden md:flex items-center space-x-2">
-            <Button
-              asChild
-              variant="default"
-              className="bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white shadow-lg items-center space-x-2 px-4 py-2 transition-all duration-300 hover:scale-105"
-            >
-              <Link href={whatsappLink} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="h-5 w-5" />
-                <span>WhatsApp</span>
-              </Link>
-            </Button>
             <CartSheet />
           </div>
 
@@ -132,18 +120,8 @@ export function Navbar({ navItems }: NavbarProps) {
                   })}
                 </ul>
 
-                {/* Botones en la parte inferior del sheet: WhatsApp y Carrito */}
+                {/* Botones en la parte inferior del sheet: Solo Carrito ahora */}
                 <div className="p-4 border-t border-gray-200 space-y-2">
-                  <Button
-                    asChild
-                    variant="default"
-                    className="w-full bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white"
-                  >
-                    <Link href={whatsappLink} target="_blank" rel="noopener noreferrer">
-                      <MessageCircle className="h-5 w-5 mr-2" />
-                      Pedir por WhatsApp
-                    </Link>
-                  </Button>
                   <CartSheet />
                 </div>
               </div>
