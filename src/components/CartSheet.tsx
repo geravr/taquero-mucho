@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { ShoppingCart, Trash2 } from "lucide-react";
+import { ShoppingCart, Trash2, MessageCircle } from "lucide-react";
 import { useCart } from "@/store/useCart";
 import { toast } from "sonner";
 
@@ -34,6 +34,27 @@ export function CartSheet() {
     clearCart();
     toast.info("Carrito vaciado");
     setOpen(false);
+  };
+
+  const handleOrder = () => {
+    if (cart.length === 0) {
+      toast.error("El carrito está vacío");
+      return;
+    }
+
+    const whatsappNumber = "523331234567";
+    const message = `Hola, quiero hacer un pedido en Taquería del Abuelo:\n\n` +
+      cart.map(item => 
+        `- ${item.name} x ${item.quantity} ${item.comments ? `(${item.comments})` : ''} - ${item.price}`
+      ).join('\n') + 
+      `\n\nTotal: $${total.toFixed(2)}\n\n¡Gracias!`;
+
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+    window.open(whatsappUrl, '_blank');
+    toast.success("¡Pedido enviado a WhatsApp!");
+    // Optionally clear cart after sending, but keeping it for now to allow review
   };
 
   return (
@@ -114,6 +135,15 @@ export function CartSheet() {
               <span>Total:</span>
               <span className="font-bold text-orange-600">${total.toFixed(2)}</span>
             </div>
+            {cart.length > 0 && (
+              <Button
+                onClick={handleOrder}
+                className="w-full mt-2 bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white flex items-center justify-center space-x-2"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>Realizar Pedido</span>
+              </Button>
+            )}
           </div>
         </div>
       </SheetContent>
