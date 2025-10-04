@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { GeistSans, Geist_Mono } from "next/font/google";
+import { Geist_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 
-const geistSans = GeistSans({
+const geistSans = Geist_Sans({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
