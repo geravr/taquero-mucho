@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { AddToCartDialog } from "@/components/AddToCartDialog";
 import { useCart } from "@/store/useCart";
-import { Motorcycle } from "lucide-react";
+import { Soup } from "lucide-react";
 // Navbar y Footer ahora se renderizan globalmente desde el layout
 
 // navItems globales ahora están en el layout
@@ -159,7 +159,7 @@ export default function Menu() {
       {/* Custom CTA matching image - opens cart */}
       <section className="py-20 bg-orange-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <Motorcycle className="mx-auto h-16 w-16 text-orange-600 mb-6" />
+          <Soup className="mx-auto h-16 w-16 text-orange-600 mb-6" />
           <h2 className="text-3xl font-bold mb-6 text-gray-800">¿Listo para ordenar?</h2>
           <p className="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">Haz tu pedido por WhatsApp y disfruta del auténtico sabor del Abuelo en casa.</p>
           <Button 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ export function CartSheet() {
   const pathname = usePathname();
   const { cart, updateQuantity, updateComments, removeItem, clearCart, openCart, setOpenCart } = useCart();
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const router = useRouter();
 
   const addressForm = useForm<AddressFormData>({
     resolver: zodResolver(addressSchema),
@@ -84,6 +86,15 @@ export function CartSheet() {
     setOpenCart(false); // Close the cart sheet after sending
   };
 
+  const handleCloseCart = () => {
+    if (pathname === '/menu') {
+      setOpenCart(false);
+    } else {
+      router.push('/menu');
+      setOpenCart(false);
+    }
+  };
+
   return (
     <>
       <Sheet open={openCart} onOpenChange={setOpenCart}>
@@ -110,23 +121,15 @@ export function CartSheet() {
             {cart.length === 0 ? (
               <div className="text-center py-8 space-y-4">
                 <p className="text-gray-500">Tu carrito está vacío.</p>
-                {pathname === '/menu' ? (
                   <Button 
-                    variant="outline" 
+                    variant="link" 
                     className="border-orange-300 text-orange-600 hover:bg-orange-50"
-                    onClick={() => setOpenCart(false)}
+                    onClick={() => handleCloseCart()}
                   >
                     <ForkKnife className="h-4 w-4 mr-2" />
-                    Ver Menú
+                    Ver platillos
                   </Button>
-                ) : (
-                  <Button asChild variant="outline" className="border-orange-300 text-orange-600 hover:bg-orange-50">
-                    <Link href="/menu">
-                      <ForkKnife className="h-4 w-4 mr-2" />
-                      Ver Menú
-                    </Link>
-                  </Button>
-                )}
+              
               </div>
             ) : (
               cart.map((item) => (

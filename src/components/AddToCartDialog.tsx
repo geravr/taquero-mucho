@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Plus } from "lucide-react";
 import { useCart } from "@/store/useCart";
 import { toast } from "sonner";
 
@@ -30,10 +29,7 @@ export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProp
     if (quantity > 0) {
       addItem({ name, price, quantity, comments });
       toast.success(`${quantity} x ${name} agregado al carrito`, {
-        action: {
-          label: "Ver pedido",
-          onClick: () => setOpenCart(true),
-        },
+        action: <Button variant="link" onClick={() => {setOpenCart(true); toast.dismiss()}}>Ver pedido</Button>,
       });
       setQuantity(1);
       setComments("");
