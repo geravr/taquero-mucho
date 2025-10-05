@@ -4,8 +4,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Home, Users, ForkKnife, Phone } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
+import { Home, Users, ForkKnife, Phone, Menu } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/nav";
 import { CartSheet } from "@/components/CartSheet";
 
@@ -13,7 +13,7 @@ export function Navbar() {
   const pathname = usePathname();
   const getNavLinkClasses = (href: string) => {
     const isActive = pathname === href;
-    return `flex items-center space-x-2 px-3 py-2 rounded-md transition-all duration-300 ${
+    return `flex items-center space-x-2 px-3 py-2 rounded-md md:transition-all md:duration-300 ${
       isActive
         ? "bg-orange-50 text-orange-600 shadow-md"
         : "text-gray-700 hover:bg-orange-50 hover:text-orange-600"
@@ -30,20 +30,18 @@ export function Navbar() {
   const navItems = NAV_ITEMS;
 
   return (
-    <nav className="bg-white shadow-lg border-b border-orange-100 z-50 relative overflow-visible">
+    <nav className="bg-white shadow-md border-b border-orange-100 z-50 relative overflow-visible">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 relative">
           {/* Logo a la izquierda, con un toque sutil de naranja */}
-          <Link href="/" className="flex items-end group relative z-10">
-            <div className="relative -mb-16 bg-white rounded-full p-0.5 shadow-md">
+          <Link href="/" className="relative -mb-16 bg-white rounded-full p-1 size-32 shadow-md">
               <Image
                 src="/logo-taqueria.png"
                 alt="Taquería del Abuelo"
-                width={336}
-                height={336}
-                className="h-28 w-auto rounded-full object-contain transition-transform group-hover:scale-105"
+                width={450}
+                height={450}
+                className="object-contain rounded-full"
               />
-            </div>
           </Link>
 
           {/* Navegación desktop: Íconos + labels en un contenedor centrado con hover effects */}
@@ -72,23 +70,22 @@ export function Navbar() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="md:hidden text-orange-600 hover:bg-orange-50 border border-orange-200"
+                className="md:hidden text-orange-600 hover:bg-orange-50 border border-orange-200 p-0 size-12"
               >
-                <ForkKnife className="h-6 w-6" />
+                <Menu className="!size-8" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-white border-l-orange-100">
+            <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-white border-l-orange-100 data-[state=closed]:duration-0">
               <div className="flex flex-col h-full">
                 {/* Header del sheet con logo pequeño */}
                 <div className="p-4 border-b border-gray-200 flex items-center space-x-3">
                   <Image
                     src="/logo-taqueria.png"
                     alt="Taquería del Abuelo"
-                    width={60}
-                    height={60}
-                    className="h-8 w-auto rounded-full object-contain"
+                    width={100}
+                    height={100}
+                    className="h-16 w-auto rounded-full object-contain"
                   />
-                  <span className="font-bold text-orange-600">Menú</span>
                 </div>
 
                 {/* Lista de navegación vertical con íconos */}
@@ -97,14 +94,15 @@ export function Navbar() {
                     const Icon = item.iconKey ? iconMap[item.iconKey] : null;
                     return (
                       <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          className={`${getNavLinkClasses(item.href)} justify-start w-full`}
-                          onClick={() => {}}
-                        >
-                          {Icon && <Icon className="h-5 w-5 flex-shrink-0" />}
-                          <span>{item.label}</span>
-                        </Link>
+                        <SheetClose asChild>
+                          <Link
+                            href={item.href}
+                            className={`${getNavLinkClasses(item.href)} justify-start w-full`}
+                          >
+                            {Icon && <Icon className="h-5 w-5 flex-shrink-0" />}
+                            <span>{item.label}</span>
+                          </Link>
+                        </SheetClose>
                       </li>
                     );
                   })}

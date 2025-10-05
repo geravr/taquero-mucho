@@ -9,12 +9,12 @@ import { Soup } from "lucide-react";
 // navItems globales ahora están en el layout
 
 const tacos = [
-  { nombre: "Taco de Rib-Eye", precio: "$18", image: "https://static.photos/food/500x500/45", descripcion: "Delicioso Rib-Eye marinado." },
-  { nombre: "Taco de Bisteck de Res", precio: "$18", image: "https://static.photos/food/500x500/67", descripcion: "Bistec jugoso y tierno." },
-  { nombre: "Taco de Longaniza", precio: "$18", image: "https://static.photos/food/500x500/89", descripcion: "Longaniza ahumada con especias." },
-  { nombre: "Taco de Carne al Pastor", precio: "$18", image: "https://static.photos/food/500x500/12", descripcion: "Pastor tradicional con piña." },
-  { nombre: "Taco de Lengua de Res", precio: "$22", image: "https://static.photos/food/500x500/34", descripcion: "Lengua suave y sabrosa." },
-  { nombre: "Taco de Arrachera", precio: "$18", image: "https://static.photos/food/500x500/56", descripcion: "Arrachera grillada al punto." },
+  { nombre: "Taco de Rib-Eye", precio: "$18", image: "/images/tacos/taco-de-rib-eye.jpg", descripcion: "Delicioso Rib-Eye marinado." },
+  { nombre: "Taco de Bisteck de Res", precio: "$18", image: "/images/tacos/taco-de-bisteck.jpg", descripcion: "Bistec jugoso y tierno." },
+  { nombre: "Taco de Longaniza", precio: "$18", image: "/images/tacos/taco-de-longaniza.jpg", descripcion: "Longaniza ahumada con especias." },
+  { nombre: "Taco de Carne al Pastor", precio: "$18", image: "/images/tacos/taco-de-pastor.jpg", descripcion: "Pastor tradicional con piña." },
+  { nombre: "Taco de Lengua de Res", precio: "$22", image: "/images/tacos/taco-de-lengua.jpg", descripcion: "Lengua suave y sabrosa." },
+  { nombre: "Taco de Arrachera", precio: "$18", image: "/images/tacos/taco-de-arrachera.jpg", descripcion: "Arrachera grillada al punto." },
 ];
 
 const ordenes = [
@@ -69,7 +69,7 @@ export default function Menu() {
                     alt={taco.nombre} 
                     width={300} 
                     height={200} 
-                    className="w-full h-48 object-cover" 
+                    className="w-full h-48 object-cover object-bottom" 
                   />
                   <div className="p-4">
                     <h3 className="text-xl font-semibold mb-2 text-gray-800">{taco.nombre}</h3>
