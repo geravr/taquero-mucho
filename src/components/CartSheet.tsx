@@ -13,6 +13,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { ShoppingCart, Trash2, MessageCircle, ForkKnife, MapPin, Check } from "lucide-react";
+import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { useCart } from "@/store/useCart";
 import { toast } from "sonner";
 import { BUSINESS } from "@/lib/business";
@@ -291,7 +292,7 @@ export function CartSheet() {
                   onClick={handleOrder}
                   className="w-full mt-2 bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white flex items-center justify-center gap-2"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   Realizar Pedido
                 </Button>
               )}
