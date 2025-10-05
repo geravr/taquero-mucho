@@ -5,14 +5,13 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Minus, Plus, ShoppingBag, MessageSquare, X } from "lucide-react";
 import { useCart } from "@/store/useCart";
 import { toast } from "sonner";
 
 interface AddToCartDialogProps {
   name: string;
   price: number;
-  buttonText?: string;
+  buttonText?: string; // Nueva prop opcional para texto del botón trigger
 }
 
 export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProps) {
@@ -21,7 +20,8 @@ export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProp
   const [comments, setComments] = useState("");
   const { addItem, setOpenCart } = useCart();
 
-  const triggerText = buttonText || `$${price}`;
+  // Usar buttonText si se proporciona, sino el precio
+  const triggerText = buttonText || price;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,107 +41,63 @@ export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProp
       <DialogTrigger asChild>
         <Button 
           variant="default" 
-          className={`bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-full px-6 py-2 text-sm min-w-[70px] flex-shrink-0 shadow-md transition-all duration-200 hover:shadow-lg ${
+          className={`bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-full px-6 py-2 text-sm min-w-[70px] flex-shrink-0 ${
             buttonText === 'Agregar' ? 'w-auto' : ''
           }`}
         >
           {triggerText}
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md p-0 max-h-[85vh] overflow-hidden bg-gradient-to-br from-orange-50 to-white border-2 border-orange-200 shadow-2xl">
-        <div className="relative">
-          {/* Header minimalista */}
-          <div className="bg-white text-gray-800 p-4 rounded-t-lg border-b border-gray-200">
-            <DialogHeader className="text-center">
-              <DialogTitle className="text-xl font-bold mb-1">
-                {name}
-              </DialogTitle>
-              <DialogDescription className="text-gray-600 text-base font-semibold">
-                ${price}
-              </DialogDescription>
-            </DialogHeader>
-          </div>
-
-          {/* Cuerpo más compacto */}
-          <form onSubmit={handleSubmit} className="p-4 space-y-4">
-            {/* Selector de cantidad compacto */}
-            <div className="bg-white rounded-lg p-3 border border-orange-100 shadow-sm">
-              <Label className="text-sm font-semibold text-gray-700 mb-2 block flex items-center gap-2">
-                <Plus className="h-4 w-4 text-orange-600" />
-                Cantidad
-              </Label>
-              <div className="flex items-center justify-between">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="h-10 w-10 rounded-full border-orange-300 hover:bg-orange-50 hover:border-orange-500 transition-colors"
-                  disabled={quantity <= 1}
-                >
-                  <Minus className="h-4 w-4 text-orange-600" />
-                </Button>
-                <div className="text-center">
-                  <span className="text-2xl font-bold text-gray-800">{quantity}</span>
-                  <p className="text-xs text-gray-500">unidades</p>
-                </div>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setQuantity(quantity + 1)}
-                  className="h-10 w-10 rounded-full border-orange-300 hover:bg-orange-50 hover:border-orange-500 transition-colors"
-                >
-                  <Plus className="h-4 w-4 text-orange-600" />
-                </Button>
-              </div>
-              <div className="mt-2 text-center">
-                <span className="text-sm font-semibold text-orange-600">
-                  Subtotal: ${(price * quantity).toFixed(2)}
-                </span>
-              </div>
-            </div>
-
-            {/* Comentarios compactos */}
-            <div className="bg-white rounded-lg p-3 border border-orange-100 shadow-sm">
-              <Label className="text-sm font-semibold text-gray-700 mb-2 block flex items-center gap-2">
-                <MessageSquare className="h-4 w-4 text-orange-600" />
-                Comentarios especiales (opcional)
-              </Label>
-              <Textarea
-                placeholder="Ej: Sin cebolla, extra salsa..."
-                value={comments}
-                onChange={(e) => setComments(e.target.value)}
-                className="w-full min-h-[80px] resize-none border border-gray-200 focus:border-orange-500 focus:ring-orange-500 rounded-lg p-2 text-sm bg-gray-50"
-                maxLength={200}
-              />
-              <p className="text-xs text-gray-500 text-right mt-1">
-                {comments.length}/200
-              </p>
-            </div>
-
-            {/* Footer compacto */}
-            <DialogFooter className="flex gap-2 pt-3 border-t border-orange-100">
-              <Button 
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>Agregar {name} al carrito</DialogTitle>
+          <DialogDescription>
+            Precio: ${price} | Especifica la cantidad y agrega comentarios si lo deseas.
+          </DialogDescription>
+        </DialogHeader>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <Label htmlFor="quantity">Cantidad</Label>
+            <div id="quantity" className="mt-2 flex items-center gap-2">
+              <Button
                 type="button"
-                variant="outline" 
-                onClick={() => setOpen(false)}
-                className="flex-1 border-orange-300 text-orange-600 hover:bg-orange-50 rounded-lg py-2 text-sm"
+                variant="outline"
+                size="sm"
+                onClick={() => setQuantity(Math.max(0, quantity - 1))}
+                className="h-8 w-8 px-0"
               >
-                <X className="h-4 w-4 mr-1" />
-                Cancelar
+                −
               </Button>
-              <Button 
-                type="submit" 
-                className="flex-1 bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white font-semibold py-2 rounded-lg shadow-md transition-all duration-200 hover:shadow-lg flex items-center justify-center gap-1 text-sm"
-                disabled={quantity === 0}
+              <span className="w-8 text-center text-sm font-medium">
+                {quantity}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setQuantity(quantity + 1)}
+                className="h-8 w-8 px-0"
               >
-                <ShoppingBag className="h-4 w-4" />
-                Agregar
+                +
               </Button>
-            </DialogFooter>
-          </form>
-        </div>
+            </div>
+          </div>
+          <div>
+            <Label htmlFor="comments">Comentarios (opcional)</Label>
+            <Textarea
+              id="comments"
+              placeholder="Ej: Sin cebolla, extra salsa..."
+              value={comments}
+              onChange={(e) => setComments(e.target.value)}
+              className="w-full"
+            />
+          </div>
+          <DialogFooter>
+            <Button type="submit" className="w-full bg-orange-600 hover:bg-orange-700">
+              Agregar al Carrito
+            </Button>
+          </DialogFooter>
+        </form>
       </DialogContent>
     </Dialog>
   );
