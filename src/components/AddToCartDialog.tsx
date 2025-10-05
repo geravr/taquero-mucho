@@ -125,7 +125,7 @@ export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProp
           <DialogFooter className="pt-4 border-t border-gray-100">
             <Button 
               type="submit" 
-              className="w-full bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white font-semibold py-3 rounded-lg shadow-md transition-all duration-200 transform hover:scale-[1.02]"
+              className="w-full bg-orange-600 hover:bg-orange-700 text-white font-semibold py-3 rounded-lg"
             >
               Agregar {quantity} x {name} al carrito
             </Button>
