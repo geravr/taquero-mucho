@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { MenuItemCard } from "./MenuItemCard";
+import { ForkKnife } from "lucide-react";
 
 export function MenuDestacado() {
   const menuItems = [
@@ -23,6 +24,7 @@ export function MenuDestacado() {
         <div className="text-center">
           <Link href="/menu">
             <Button size="lg" className="bg-orange-600 hover:bg-orange-700 text-white">
+              <ForkKnife className="h-4 w-4 mr-2" />
               Ver Menú Completo
             </Button>
           </Link>
