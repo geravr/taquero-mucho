@@ -7,9 +7,9 @@ import { ForkKnife } from "lucide-react";
 
 export function MenuDestacado() {
   const menuItems = [
-    { imagenSrc: "https://static.photos/food/640x360/45", nombre: "Taco al Pastor", precio: "$18" },
-    { imagenSrc: "https://static.photos/food/640x360/67", nombre: "Taco de Rib-Eye", precio: "$18" },
-    { imagenSrc: "https://static.photos/food/640x360/89", nombre: "Taco de Arrachera", precio: "$18" },
+    { imagenSrc: "/images/tacos/taco-de-pastor.jpg", nombre: "Taco de Carne al Pastor", precio: "$18" },  
+    { imagenSrc: "/images/tacos/taco-de-rib-eye.jpg", nombre: "Taco de Rib-Eye", precio: "$18" },
+    { imagenSrc: "/images/tacos/taco-de-arrachera.jpg", nombre: "Taco de Arrachera", precio: "$18" },
   ];
 
   return (

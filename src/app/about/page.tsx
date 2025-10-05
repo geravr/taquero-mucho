@@ -7,9 +7,9 @@ import Image from "next/image";
 
 export default function About() {
   const teamMembers = [
-    { imageSrc: "https://static.photos/people/300x300/1", name: "Gilberto Martínez", role: "Dueño de Negocio" },
-    { imageSrc: "https://static.photos/people/300x300/2", name: "Saúl Áli Martínez", role: "Taquero" },
-    { imageSrc: "https://static.photos/people/300x300/3", name: "Tere Quezada", role: "La mera mera" },
+    { imageSrc: "/images/perfil-1.jpg", name: "Gilberto Martínez", role: "Dueño de Negocio" },
+    { imageSrc: "/images/perfil-2.jpg", name: "Tere Quezada", role: "La mera mera" },
+    { imageSrc: "/images/perfil-3.jpg", name: "Saúl Martínez", role: "Taquero" },
   ];
 
   return (
@@ -31,7 +31,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
           <div className="relative">
             <Image
-              src="https://static.photos/food/600x400/138"
+              src="/images/about.jpg"
               alt="Historia de Taquería del Abuelo"
               width={600}
               height={400}

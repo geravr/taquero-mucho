@@ -10,7 +10,7 @@ export function ResumenNosotros() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
         <div>
           <Image
-            src="/images/taqueria-del-abuelo-about.jpeg"
+            src="/images/about.jpg"
             alt="Local de Taquería del Abuelo"
             width={600}
             height={400}
@@ -19,7 +19,7 @@ export function ResumenNosotros() {
         </div>
         <div>
           <h3 className="text-lg font-semibold text-orange-600 mb-2">NUESTRA HISTORIA</h3>
-          <h2 className="text-3xl font-bold mb-6 text-gray-800">Pasión por la Tradición, Desde 2021</h2>
+          <h2 className="text-3xl font-bold mb-6 text-gray-800">Pasión por la Tradición, Desde 1970</h2>
           <p className="text-gray-600 mb-8">
             Somos un negocio familiar de Cañadas de Obregón. Cada taco que servimos es una celebración de la autenticidad, preparado con ingredientes de la más alta calidad y el cariño que nos distingue.
           </p>
