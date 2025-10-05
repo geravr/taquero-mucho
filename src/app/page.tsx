@@ -1,5 +1,3 @@
-"use client";
-
 import { Hero } from "@/components/Hero";
 import { PropuestaDeValor } from "@/components/PropuestaDeValor";
 import { ResumenNosotros } from "@/components/ResumenNosotros";

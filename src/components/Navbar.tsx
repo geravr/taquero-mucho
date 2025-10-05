@@ -34,7 +34,6 @@ export function Navbar() {
     <nav className="bg-white shadow-md border-b border-orange-100 z-50 relative overflow-visible">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16 relative">
-          {/* Logo a la izquierda, con un toque sutil de naranja */}
           <Link href="/" className="relative -mb-16 bg-white rounded-full p-1 size-32 shadow-md">
               <Image
                 src={BUSINESS.logoSrc}
@@ -44,8 +43,6 @@ export function Navbar() {
                 className="object-contain rounded-full"
               />
           </Link>
-
-          {/* Navegación desktop: Íconos + labels en un contenedor centrado con hover effects */}
           <ul className="hidden md:flex items-center space-x-1">
             {navItems.map((item) => {
               const Icon = item.iconKey ? iconMap[item.iconKey] : null;
@@ -59,13 +56,9 @@ export function Navbar() {
               );
             })}
           </ul>
-
-          {/* Contenedor para botones desktop: Solo Carrito ahora */}
           <div className="hidden md:flex items-center space-x-2">
             <CartSheet />
           </div>
-
-          {/* Trigger para menú móvil: Ícono hamburguesa con naranja */}
           <Sheet>
             <SheetTrigger asChild>
               <Button
@@ -82,7 +75,6 @@ export function Navbar() {
                 <SheetDescription>Enlaces principales del sitio</SheetDescription>
               </SheetHeader>
               <div className="flex flex-col h-full">
-                {/* Header del sheet con logo pequeño */}
                 <div className="p-4 border-b border-gray-200 flex items-center space-x-3">
                   <Image
                     src={BUSINESS.logoSrc}
@@ -92,8 +84,6 @@ export function Navbar() {
                     className="h-16 w-auto rounded-full object-contain"
                   />
                 </div>
-
-                {/* Lista de navegación vertical con íconos */}
                 <ul className="flex-1 p-4 space-y-2">
                   {navItems.map((item) => {
                     const Icon = item.iconKey ? iconMap[item.iconKey] : null;

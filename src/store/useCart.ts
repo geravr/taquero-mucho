@@ -27,7 +27,6 @@ export const useCart = create<CartState>((set) => ({
     set((state) => {
       const existingIndex = state.cart.findIndex((item) => item.name === newItem.name);
       if (existingIndex >= 0) {
-        // Update existing item with new quantity and comments (override for simplicity)
         const updatedCart = [...state.cart];
         updatedCart[existingIndex] = {
           ...updatedCart[existingIndex],
@@ -36,7 +35,6 @@ export const useCart = create<CartState>((set) => ({
         };
         return { cart: updatedCart };
       } else {
-        // Add new item with generated ID
         const id = `${newItem.name}-${Date.now()}`;
         return { cart: [...state.cart, { ...newItem, id }] };
       }
@@ -45,7 +43,7 @@ export const useCart = create<CartState>((set) => ({
     set((state) => ({
       cart: state.cart.map((item) =>
         item.id === id ? { ...item, quantity: Math.max(0, quantity) } : item
-      ).filter((item) => item.quantity > 0), // Remove if quantity is 0
+      ).filter((item) => item.quantity > 0),
     })),
   updateComments: (id, comments) =>
     set((state) => ({

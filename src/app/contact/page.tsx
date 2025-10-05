@@ -11,8 +11,6 @@ import { toast } from "sonner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { BUSINESS } from "@/lib/business";
 
-// Navbar y Footer ahora se renderizan globalmente desde el layout
-
 const formSchema = z.object({
   name: z.string().min(2, "El nombre debe tener al menos 2 caracteres."),
   email: z.string().email("Debe ser un email válido."),
@@ -32,7 +30,6 @@ export default function Contact() {
   });
 
   const onSubmit = (data: FormData) => {
-    // Simulación de envío (en producción, aquí iría la llamada a API)
     console.log("Datos del formulario:", data);
     toast.success("¡Mensaje enviado exitosamente! Te contactaremos pronto.");
     form.reset();
@@ -40,7 +37,6 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen">    
-      {/* EncabezadoDePagina */}
       <section className="py-20 bg-white border-b-4 border-orange-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-8 text-gray-800">Ponte en Contacto</h1>
@@ -50,10 +46,8 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* InfoYFormulario */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12">
-          {/* Columna Izquierda: Información */}
           <div className="space-y-8">
             <div>
               <h3 className="text-2xl font-bold mb-4 text-gray-800">Información</h3>
@@ -74,7 +68,6 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Columna Derecha: Formulario */}
           <div>
             <h3 className="text-2xl font-bold mb-6 text-gray-800">Envíanos un Mensaje</h3>
             <Form {...form}>
@@ -140,7 +133,6 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Mapa */}
       <section className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-center mb-12 text-gray-800">Encuéntranos Aquí</h2>
@@ -161,7 +153,6 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* CTA */}
       <CTA
         icono="📍"
         titulo="¡Te Esperamos!"

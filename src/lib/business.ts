@@ -2,15 +2,15 @@ export type BusinessInfo = {
   name: string;
   description: string;
   logoSrc: string; // public path
-  phone: string; // display format
-  phoneHref: string; // tel: link
-  whatsapp: string; // E.164 digits only for wa.me
+  phone: string;
+  phoneHref: string;
+  whatsapp: string;
   email: string;
   location: {
-    addressLine: string; // display address
-    mapEmbedSrc: string; // Google Maps iframe src
+    addressLine: string;
+    mapEmbedSrc: string;
   };
-  hours: string; // human readable schedule
+  hours: string;
 };
 
 export const BUSINESS: BusinessInfo = {

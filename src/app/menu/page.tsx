@@ -1,16 +1,12 @@
-"use client";
 import Image from "next/image";
 import { AddToCartDialog } from "@/components/AddToCartDialog";
 import { CTA } from "@/components/CTA";
 import { BUSINESS } from "@/lib/business";
 import { MENU } from "@/lib/menu";
 
-const tacos = MENU.featured.featuredDishes;
-
 export default function Menu() {
   return (
     <div className="min-h-screen">
-      {/* Header simple matching image */}
       <section className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-6 text-orange-600">
@@ -20,10 +16,8 @@ export default function Menu() {
         </div>
       </section>
 
-      {/* Contenedor Principal del Menú */}
       <div className="bg-orange-50" id="dishes">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          {/* Sección: Tacos - 3-column grid with images */}
           <section className="mb-20">
             <h2 className="text-4xl font-bold text-center mb-12 text-gray-800 border-b-4 border-orange-600 pb-4 inline-block">
               {MENU.featured.title}
@@ -64,7 +58,6 @@ export default function Menu() {
             </div>
           </section>
 
-          {/* Sección: Órdenes para Compartir - Two columns */}
           <section className="mb-20">
             <h2 className="text-4xl font-bold text-center mb-12 text-gray-800 border-b-4 border-orange-600 pb-4 inline-block">
               {MENU.otherDishes.title}
@@ -127,7 +120,6 @@ export default function Menu() {
             </div>
           </section>
 
-          {/* Sección: Bebidas */}
           <section className="mb-20">
             <h2 className="text-4xl font-bold text-center mb-12 text-gray-800 border-b-4 border-orange-600 pb-4 inline-block">
               Bebidas 🥤
@@ -155,7 +147,6 @@ export default function Menu() {
         </div>
       </div>
 
-      {/* CTA */}
       <CTA
         icono={MENU.cta.icono}
         titulo={MENU.cta.titulo}

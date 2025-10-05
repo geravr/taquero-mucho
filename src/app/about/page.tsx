@@ -1,18 +1,13 @@
-"use client";
 import { TeamMemberCard } from "@/components/TeamMemberCard";
 import { CTA } from "@/components/CTA";
 import Image from "next/image";
-import { BUSINESS } from "@/lib/business";
 import { ABOUT } from "@/lib/about";
-
-// Navbar y Footer ahora se renderizan globalmente desde el layout
 
 export default function About() {
   const teamMembers = ABOUT.teamMembers;
 
   return (
     <div className="min-h-screen">      
-      {/* EncabezadoDePagina */}
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-8 text-gray-800">
@@ -24,7 +19,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* NuestraHistoria */}
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
           <div className="relative">
@@ -46,7 +40,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* Equipo */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-center mb-16 text-gray-800">Conoce a Nuestro Equipo</h2>
@@ -58,7 +51,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* CTA */}
       <CTA
         icono={ABOUT.cta.icono}
         titulo={ABOUT.cta.titulo}
@@ -66,8 +58,6 @@ export default function About() {
         textoBoton={ABOUT.cta.textoBoton}
         enlaceBoton={ABOUT.cta.enlaceBoton}
       />
-
-      {/* Footer global provisto por el layout */}
     </div>
   );
 }

@@ -3,7 +3,7 @@ export type HomeHero = {
   subheadline: string;
   ctaLabel: string;
   ctaHref: string;
-  backgroundImageSrc: string; // public path
+  backgroundImageSrc: string;
 };
 
 export type HomeValuesItem = {

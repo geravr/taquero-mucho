@@ -95,7 +95,6 @@ export function AddToCartDialog({
           </DialogHeader>
 
           <form onSubmit={handleSubmit} className="space-y-6 mt-4">
-            {/* Quantity Selector */}
             <div className="space-y-2">
               <Label
                 htmlFor="quantity"
@@ -132,7 +131,6 @@ export function AddToCartDialog({
               </div>
             </div>
 
-            {/* Comments */}
             <div className="space-y-2">
               <Label
                 htmlFor="comments"

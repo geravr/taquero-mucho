@@ -73,7 +73,7 @@ export function CartSheet() {
     toast.success("¡Pedido enviado a WhatsApp!");
     addressForm.reset();
     setAddressDialogOpen(false);
-    setOpenCart(false); // Close the cart sheet after sending
+    setOpenCart(false);
   };
 
   const handleCloseCart = () => {

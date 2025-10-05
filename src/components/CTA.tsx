@@ -18,7 +18,6 @@ export function CTA({ icono, titulo, parrafo, textoBoton, enlaceBoton }: CTAProp
       const target = document.querySelector(enlaceBoton);
       if (target) {
         target.scrollIntoView({ behavior: "smooth", block: "start" });
-        // Opcional: actualizar el hash en la URL sin desplazamiento brusco
         history.replaceState(null, "", enlaceBoton);
       }
     }
