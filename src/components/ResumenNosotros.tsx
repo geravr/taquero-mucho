@@ -14,7 +14,7 @@ export function ResumenNosotros() {
             alt="Local de Taquería del Abuelo"
             width={600}
             height={400}
-            className="rounded-lg shadow-lg"
+            className="rounded-lg shadow-lg grayscale"
           />
         </div>
         <div>
