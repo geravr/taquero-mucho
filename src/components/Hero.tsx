@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ForkKnife } from "lucide-react";
 
 export function Hero() {
   return (
@@ -16,8 +15,7 @@ export function Hero() {
           Ingredientes frescos, recetas tradicionales y la pasión de nuestra familia en cada taco.
         </p>
         <Link href="/menu">
-          <Button size="lg" className="bg-orange-600 hover:bg-orange-700 text-white text-lg px-8 py-3 flex items-center gap-2">
-            <ForkKnife className="h-5 w-5" />
+          <Button size="lg" className="bg-orange-600 hover:bg-orange-700 text-white text-lg px-8 py-3">
             Ver Menú
           </Button>
         </Link>
