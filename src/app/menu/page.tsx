@@ -1,89 +1,61 @@
 "use client";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
 import { AddToCartDialog } from "@/components/AddToCartDialog";
 import { CTA } from "@/components/CTA";
 import { BUSINESS } from "@/lib/business";
-import { useCart } from "@/store/useCart";
-import { Soup } from "lucide-react";
-// Navbar y Footer ahora se renderizan globalmente desde el layout
+import { MENU } from "@/lib/menu";
 
-// navItems globales ahora están en el layout
-
-const tacos = [
-  { nombre: "Taco de Rib-Eye", precio: "$18", image: "/images/tacos/taco-de-rib-eye.jpg", descripcion: "Delicioso Rib-Eye marinado." },
-  { nombre: "Taco de Bisteck de Res", precio: "$18", image: "/images/tacos/taco-de-bisteck.jpg", descripcion: "Bistec jugoso y tierno." },
-  { nombre: "Taco de Longaniza", precio: "$18", image: "/images/tacos/taco-de-longaniza.jpg", descripcion: "Longaniza ahumada con especias." },
-  { nombre: "Taco de Carne al Pastor", precio: "$18", image: "/images/tacos/taco-de-pastor.jpg", descripcion: "Pastor tradicional con piña." },
-  { nombre: "Taco de Lengua de Res", precio: "$22", image: "/images/tacos/taco-de-lengua.jpg", descripcion: "Lengua suave y sabrosa." },
-  { nombre: "Taco de Arrachera", precio: "$18", image: "/images/tacos/taco-de-arrachera.jpg", descripcion: "Arrachera grillada al punto." },
-];
-
-const ordenes = [
-  { nombre: "Rib-Eye", precio: "$120" },
-  { nombre: "Arrachera", precio: "$120" },
-  { nombre: "Longaniza", precio: "$120" },
-  { nombre: "Carne al Pastor", precio: "$120" },
-  { nombre: "Lengua", precio: "$160" }
-];
-
-const mediasOrdenes = [
-  { nombre: "Rib-Eye", precio: "$90" },
-  { nombre: "Arrachera", precio: "$90" },
-  { nombre: "Longaniza", precio: "$90" },
-  { nombre: "Carne al Pastor", precio: "$90" },
-  { nombre: "Lengua", precio: "$120" }
-];
-
-const bebidas = [
-  { nombre: "Aguas de Sabor (1L / 1/2L)", precio: "$25 / $15" },
-  { nombre: "Coca-Cola (1/2L / Tapa rosca)", precio: "$20 / $25" },
-  { nombre: "Refrescos de Sabores", precio: "$16" },
-  { nombre: "Cerveza Modelo", precio: "$30" },
-  { nombre: "Michelada", precio: "$35" }
-];
+const tacos = MENU.featured.featuredDishes;
 
 export default function Menu() {
-  const { setOpenCart } = useCart();
-
   return (
     <div className="min-h-screen">
       {/* Header simple matching image */}
       <section className="py-20 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-orange-600">Nuestro Sabor</h1>
-          <p className="text-xl text-gray-700">Ingredientes frescos y recetas de familia en cada platillo.</p>
+          <h1 className="text-4xl md:text-5xl font-bold mb-6 text-orange-600">
+            {MENU.header.title}
+          </h1>
+          <p className="text-xl text-gray-700">{MENU.header.subtitle}</p>
         </div>
       </section>
 
       {/* Contenedor Principal del Menú */}
       <div className="bg-orange-50" id="dishes">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          
           {/* Sección: Tacos - 3-column grid with images */}
           <section className="mb-20">
-            <h2 className="text-4xl font-bold text-center mb-12 text-gray-800 border-b-4 border-orange-600 pb-4 inline-block">Tacos</h2>
+            <h2 className="text-4xl font-bold text-center mb-12 text-gray-800 border-b-4 border-orange-600 pb-4 inline-block">
+              {MENU.featured.title}
+            </h2>
             <div className="grid md:grid-cols-3 gap-8">
-              {tacos.map((taco, index) => (
-                <div key={index} className="bg-white rounded-lg shadow-sm overflow-hidden">
-                  <Image 
-                    src={taco.image} 
-                    alt={taco.nombre} 
-                    width={300} 
-                    height={200} 
-                    className="w-full h-48 object-cover lg:object-bottom object-[25%_75%]" 
+              {MENU.featured.featuredDishes.map((dish, index) => (
+                <div
+                  key={index}
+                  className="bg-white rounded-lg shadow-sm overflow-hidden"
+                >
+                  <Image
+                    src={dish.image}
+                    alt={dish.nombre}
+                    width={300}
+                    height={200}
+                    className="w-full h-48 object-cover lg:object-bottom object-[25%_75%]"
                   />
                   <div className="p-4">
-                    <h3 className="text-xl font-semibold mb-2 text-gray-800">{taco.nombre}</h3>
-                    <p className="text-gray-600 mb-4 text-sm">{taco.descripcion}</p>
+                    <h3 className="text-xl font-semibold mb-2 text-gray-800">
+                      {dish.nombre}
+                    </h3>
+                    <p className="text-gray-600 mb-4 text-sm">
+                      {dish.descripcion}
+                    </p>
                     <div className="flex justify-between items-center">
                       <span className="text-lg font-bold text-gray-800">
-                        {taco.precio}
+                        {dish.precio}
                       </span>
-                      <AddToCartDialog 
-                        name={taco.nombre} 
-                        price={taco.precio} 
-                        buttonText="Agregar" 
+                      <AddToCartDialog
+                        name={dish.nombre}
+                        price={dish.precio}
+                        buttonText="Agregar"
                       />
                     </div>
                   </div>
@@ -94,20 +66,31 @@ export default function Menu() {
 
           {/* Sección: Órdenes para Compartir - Two columns */}
           <section className="mb-20">
-            <h2 className="text-4xl font-bold text-center mb-12 text-gray-800 border-b-4 border-orange-600 pb-4 inline-block">Órdenes para Compartir</h2>
+            <h2 className="text-4xl font-bold text-center mb-12 text-gray-800 border-b-4 border-orange-600 pb-4 inline-block">
+              {MENU.otherDishes.title}
+            </h2>
             <div className="grid md:grid-cols-2 gap-12">
               <div>
-                <h3 className="text-2xl font-semibold text-orange-600 mb-6 text-center md:text-left">Órdenes</h3>
+                <h3 className="text-2xl font-semibold text-orange-600 mb-6 text-center md:text-left">
+                  {MENU.otherDishes.firstOption.title}
+                </h3>
                 <div className="space-y-4">
-                  {ordenes.map((orden, index) => (
-                    <div key={index} className="bg-white p-4 rounded-lg shadow-sm">
+                  {MENU.otherDishes.firstOption.dishes.map((dish, index) => (
+                    <div
+                      key={index}
+                      className="bg-white p-4 rounded-lg shadow-sm"
+                    >
                       <div className="flex items-center justify-between">
-                        <span className="text-lg font-medium text-gray-800 flex-1">{orden.nombre}</span>
-                        <span className="text-lg font-bold text-gray-800 mr-4">{orden.precio}</span>
-                        <AddToCartDialog 
-                          name={orden.nombre} 
-                          price={orden.precio} 
-                          buttonText="Agregar" 
+                        <span className="text-lg font-medium text-gray-800 flex-1">
+                          {dish.nombre}
+                        </span>
+                        <span className="text-lg font-bold text-gray-800 mr-4">
+                          {dish.precio}
+                        </span>
+                        <AddToCartDialog
+                          name={dish.nombre}
+                          price={dish.precio}
+                          buttonText="Agregar"
                         />
                       </div>
                     </div>
@@ -115,17 +98,26 @@ export default function Menu() {
                 </div>
               </div>
               <div>
-                <h3 className="text-2xl font-semibold text-orange-600 mb-6 text-center md:text-left">Medias Órdenes</h3>
+                <h3 className="text-2xl font-semibold text-orange-600 mb-6 text-center md:text-left">
+                  {MENU.otherDishes.secondOption.title}
+                </h3>
                 <div className="space-y-4">
-                  {mediasOrdenes.map((media, index) => (
-                    <div key={index} className="bg-white p-4 rounded-lg shadow-sm">
+                  {MENU.otherDishes.secondOption.dishes.map((dish, index) => (
+                    <div
+                      key={index}
+                      className="bg-white p-4 rounded-lg shadow-sm"
+                    >
                       <div className="flex items-center justify-between">
-                        <span className="text-lg font-medium text-gray-800 flex-1">{media.nombre}</span>
-                        <span className="text-lg font-bold text-gray-800 mr-4">{media.precio}</span>
-                        <AddToCartDialog 
-                          name={media.nombre} 
-                          price={media.precio} 
-                          buttonText="Agregar" 
+                        <span className="text-lg font-medium text-gray-800 flex-1">
+                          {dish.nombre}
+                        </span>
+                        <span className="text-lg font-bold text-gray-800 mr-4">
+                          {dish.precio}
+                        </span>
+                        <AddToCartDialog
+                          name={dish.nombre}
+                          price={dish.precio}
+                          buttonText="Agregar"
                         />
                       </div>
                     </div>
@@ -137,34 +129,39 @@ export default function Menu() {
 
           {/* Sección: Bebidas */}
           <section className="mb-20">
-            <h2 className="text-4xl font-bold text-center mb-12 text-gray-800 border-b-4 border-orange-600 pb-4 inline-block">Bebidas Frescas</h2>
+            <h2 className="text-4xl font-bold text-center mb-12 text-gray-800 border-b-4 border-orange-600 pb-4 inline-block">
+              Bebidas 🥤
+            </h2>
             <div className="space-y-4">
-              {bebidas.map((bebida, index) => (
+              {MENU.drinks.map((bebida, index) => (
                 <div key={index} className="bg-white p-4 rounded-lg shadow-sm">
                   <div className="flex items-center justify-between">
-                    <span className="text-lg font-medium text-gray-800 flex-1">{bebida.nombre}</span>
-                    <span className="text-lg font-bold text-gray-800 mr-4">{bebida.precio}</span>
-                    <AddToCartDialog 
-                      name={bebida.nombre} 
-                      price={bebida.precio} 
-                      buttonText="Agregar" 
+                    <span className="text-lg font-medium text-gray-800 flex-1">
+                      {bebida.nombre}
+                    </span>
+                    <span className="text-lg font-bold text-gray-800 mr-4">
+                      {bebida.precio}
+                    </span>
+                    <AddToCartDialog
+                      name={bebida.nombre}
+                      price={bebida.precio}
+                      buttonText="Agregar"
                     />
                   </div>
                 </div>
               ))}
             </div>
           </section>
-
         </div>
       </div>
 
       {/* CTA */}
       <CTA
-        icono="🌮"
-        titulo="¿Listo para ordenar?"
-        parrafo={`Haz tu pedido por WhatsApp y disfruta del sabor de ${BUSINESS.name} en casa.`}
-        textoBoton="¡Pide ahora!"
-        enlaceBoton="#dishes"
+        icono={MENU.cta.icono}
+        titulo={MENU.cta.titulo}
+        parrafo={MENU.cta.parrafo(BUSINESS.name)}
+        textoBoton={MENU.cta.textoBoton}
+        enlaceBoton={MENU.cta.enlaceBoton}
       />
     </div>
   );
