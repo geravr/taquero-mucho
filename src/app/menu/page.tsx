@@ -97,9 +97,16 @@ export default function Menu() {
                 <h3 className="text-2xl font-semibold text-orange-600 mb-6 text-center md:text-left">Órdenes</h3>
                 <div className="space-y-4">
                   {ordenes.map((orden, index) => (
-                    <div key={index} className="flex justify-between items-center bg-white p-4 rounded-lg shadow-sm">
-                      <span className="text-lg font-medium text-gray-800 flex-1">{orden.nombre}</span>
-                      <AddToCartDialog name={orden.nombre} price={orden.precio} />
+                    <div key={index} className="bg-white p-4 rounded-lg shadow-sm">
+                      <div className="flex items-center justify-between">
+                        <span className="text-lg font-medium text-gray-800 flex-1">{orden.nombre}</span>
+                        <span className="text-lg font-bold text-gray-800 mr-4">{orden.precio}</span>
+                        <AddToCartDialog 
+                          name={orden.nombre} 
+                          price={orden.precio} 
+                          buttonText="Agregar" 
+                        />
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -108,9 +115,16 @@ export default function Menu() {
                 <h3 className="text-2xl font-semibold text-orange-600 mb-6 text-center md:text-left">Medias Órdenes</h3>
                 <div className="space-y-4">
                   {mediasOrdenes.map((media, index) => (
-                    <div key={index} className="flex justify-between items-center bg-white p-4 rounded-lg shadow-sm">
-                      <span className="text-lg font-medium text-gray-800 flex-1">{media.nombre}</span>
-                      <AddToCartDialog name={media.nombre} price={media.precio} />
+                    <div key={index} className="bg-white p-4 rounded-lg shadow-sm">
+                      <div className="flex items-center justify-between">
+                        <span className="text-lg font-medium text-gray-800 flex-1">{media.nombre}</span>
+                        <span className="text-lg font-bold text-gray-800 mr-4">{media.precio}</span>
+                        <AddToCartDialog 
+                          name={media.nombre} 
+                          price={media.precio} 
+                          buttonText="Agregar" 
+                        />
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -123,9 +137,16 @@ export default function Menu() {
             <h2 className="text-4xl font-bold text-center mb-12 text-gray-800 border-b-4 border-orange-600 pb-4 inline-block">Bebidas Frescas</h2>
             <div className="space-y-4">
               {bebidas.map((bebida, index) => (
-                <div key={index} className="flex justify-between items-center bg-white p-4 rounded-lg shadow-sm">
-                  <span className="text-lg font-medium text-gray-800 flex-1">{bebida.nombre}</span>
-                  <AddToCartDialog name={bebida.nombre} price={bebida.precio} />
+                <div key={index} className="bg-white p-4 rounded-lg shadow-sm">
+                  <div className="flex items-center justify-between">
+                    <span className="text-lg font-medium text-gray-800 flex-1">{bebida.nombre}</span>
+                    <span className="text-lg font-bold text-gray-800 mr-4">{bebida.precio}</span>
+                    <AddToCartDialog 
+                      name={bebida.nombre} 
+                      price={bebida.precio} 
+                      buttonText="Agregar" 
+                    />
+                  </div>
                 </div>
               ))}
             </div>
