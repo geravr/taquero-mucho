@@ -29,7 +29,7 @@ export function CartSheet() {
   const MAX_COMMENTS_LENGTH = 160;
   const [addressDialogOpen, setAddressDialogOpen] = useState(false);
   const pathname = usePathname();
-  const { cart, updateQuantity, updateComments, removeItem, clearCart, openCart, setOpenCart } = useCart();
+  const { cart, updateQuantity, updateComments, removeItem, openCart, setOpenCart } = useCart();
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const router = useRouter();
 
@@ -53,12 +53,6 @@ export function CartSheet() {
     if (quantity === 0) {
       toast.success("Item removido del carrito");
     }
-  };
-
-  const handleClearCart = () => {
-    clearCart();
-    toast.info("Carrito vaciado");
-    setOpenCart(false);
   };
 
   const handleOrder = () => {
@@ -125,16 +119,6 @@ export function CartSheet() {
               </SheetTitle>
               <SheetDescription>Revisa y actualiza tu pedido.</SheetDescription>
             </div>
-            {cart.length > 0 && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handleClearCart}
-                className="text-red-600 hover:text-red-800"
-              >
-                Vaciar
-              </Button>
-            )}
           </div>
           <div className="p-4 space-y-3 overflow-y-auto flex-1">
             {cart.length === 0 ? (
