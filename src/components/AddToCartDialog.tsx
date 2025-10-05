@@ -50,13 +50,13 @@ export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProp
       </DialogTrigger>
       <DialogContent className="sm:max-w-md p-0 max-h-[85vh] overflow-hidden bg-gradient-to-br from-orange-50 to-white border-2 border-orange-200 shadow-2xl">
         <div className="relative">
-          {/* Header con título y precio más prominentes */}
-          <div className="bg-gradient-to-r from-orange-600 to-orange-700 text-white p-4 rounded-t-lg">
+          {/* Header más ligero */}
+          <div className="bg-orange-600 text-white p-3 rounded-t-lg">
             <DialogHeader className="text-center">
-              <DialogTitle className="text-2xl font-bold mb-2">
+              <DialogTitle className="text-xl font-bold mb-1">
                 {name}
               </DialogTitle>
-              <DialogDescription className="text-orange-100 text-lg font-semibold">
+              <DialogDescription className="text-orange-100 text-base font-semibold">
                 ${price}
               </DialogDescription>
             </DialogHeader>
