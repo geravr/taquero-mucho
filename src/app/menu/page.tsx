@@ -74,7 +74,7 @@ export default function Menu() {
                     <h3 className="text-xl font-semibold mb-2 text-gray-800">{taco.nombre}</h3>
                     <p className="text-gray-600 mb-4 text-sm">{taco.descripcion}</p>
                     <div className="flex justify-between items-center">
-                      <span className="bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                      <span className="text-lg font-bold text-gray-800">
                         {taco.precio}
                       </span>
                       <AddToCartDialog 
