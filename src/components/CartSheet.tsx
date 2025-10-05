@@ -3,18 +3,16 @@
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { useRouter } from "next/navigation";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
-import { ShoppingCart, Trash2, MessageCircle, ForkKnife, MapPin } from "lucide-react";
-import Link from "next/link";
+import { ShoppingCart, Trash2, MessageCircle, ForkKnife, MapPin, Check } from "lucide-react";
 import { useCart } from "@/store/useCart";
 import { toast } from "sonner";
 
@@ -25,6 +23,9 @@ const addressSchema = z.object({
 type AddressFormData = z.infer<typeof addressSchema>;
 
 export function CartSheet() {
+  const [editingCommentsId, setEditingCommentsId] = useState<string | null>(null);
+  const [editingText, setEditingText] = useState<string>("");
+  const MAX_COMMENTS_LENGTH = 160;
   const [addressDialogOpen, setAddressDialogOpen] = useState(false);
   const pathname = usePathname();
   const { cart, updateQuantity, updateComments, removeItem, clearCart, openCart, setOpenCart } = useCart();
@@ -110,92 +111,209 @@ export function CartSheet() {
           </Button>
         </SheetTrigger>
         <SheetContent
-          className="w-[350px] sm:w-[450px] p-0"
+          className="w-[380px] sm:w-[480px] p-0 flex flex-col"
           onCloseAutoFocus={(e) => e.preventDefault()}
         >
-          <SheetHeader className="p-4 border-b">
-            <SheetTitle>Tu Carrito ({cartCount} items)</SheetTitle>
-            <SheetDescription>Revisa y actualiza tu pedido.</SheetDescription>
-          </SheetHeader>
-          <div className="p-4 space-y-3 max-h-[60vh] overflow-y-auto">
-            {cart.length === 0 ? (
-              <div className="text-center py-8 space-y-4">
-                <p className="text-gray-500">Tu carrito está vacío.</p>
-                  <Button 
-                    variant="link" 
-                    className="border-orange-300 text-orange-600 hover:bg-orange-50"
-                    onClick={() => handleCloseCart()}
-                  >
-                    <ForkKnife className="h-4 w-4 mr-2" />
-                    Ver platillos
-                  </Button>
-              
-              </div>
-            ) : (
-              cart.map((item) => (
-                <div key={item.id} className="border rounded-md p-3 space-y-2 bg-gray-50">
-                  <div className="flex justify-between items-start mb-2">
-                    <div className="flex-1 min-w-0">
-                      <h4 className="font-semibold text-gray-800 truncate">{item.name}</h4>
-                      <p className="text-xs text-gray-600">Precio: {item.price}</p>
-                      {item.comments && <p className="text-xs text-gray-500 italic line-clamp-1">{item.comments}</p>}
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => removeItem(item.id)}
-                      className="text-red-600 hover:text-red-800 h-6 w-6 p-0 ml-2"
-                    >
-                      <Trash2 className="h-3 w-3" />
-                    </Button>
-                  </div>
-                  <div className="flex items-end space-x-2">
-                    <div className="flex-1 space-y-1">
-                      <Label className="text-xs">Cantidad</Label>
-                      <Input
-                        type="number"
-                        min="0"
-                        value={item.quantity}
-                        onChange={(e) => handleQuantityChange(item.id, Number(e.target.value))}
-                        className="h-8 text-sm w-full"
-                      />
-                    </div>
-                    <div className="flex-1 space-y-1">
-                      <Label className="text-xs">Comentarios</Label>
-                      <Textarea
-                        value={item.comments}
-                        onChange={(e) => updateComments(item.id, e.target.value)}
-                        placeholder="Actualiza..."
-                        className="h-16 text-sm resize-none"
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))
-            )}
+          <div className="p-4 border-b flex items-center justify-between">
+            <div>
+              <SheetTitle className="flex items-center gap-2">
+                Tu Carrito
+                <span className="inline-flex items-center justify-center rounded-full bg-orange-100 text-orange-700 text-xs px-2 py-0.5">
+                  {cartCount} {cartCount === 1 ? 'platillo' : 'platillos'}
+                </span>
+              </SheetTitle>
+              <SheetDescription>Revisa y actualiza tu pedido.</SheetDescription>
+            </div>
             {cart.length > 0 && (
               <Button
-                variant="outline"
-                className="w-full text-sm"
+                variant="ghost"
+                size="sm"
                 onClick={handleClearCart}
+                className="text-red-600 hover:text-red-800"
               >
-                Vaciar Carrito
+                Vaciar
               </Button>
             )}
           </div>
+          <div className="p-4 space-y-3 overflow-y-auto flex-1">
+            {cart.length === 0 ? (
+              <div className="text-center py-10 space-y-4">
+                <p className="text-gray-600">Tu carrito está vacío.</p>
+                <Button
+                  variant="link"
+                  className="text-orange-600 hover:bg-orange-50"
+                  onClick={() => handleCloseCart()}
+                >
+                  <ForkKnife className="h-4 w-4 mr-2" />
+                  Ver platillos
+                </Button>
+              
+              </div>
+            ) : (
+              cart.map((item) => {
+                const unitPrice = parsePrice(item.price);
+                const lineTotal = unitPrice * item.quantity;
+
+                return (
+                  <div
+                    key={item.id}
+                    className="rounded-lg border bg-white p-3 shadow-sm"
+                  >
+                    <div className="flex items-start justify-between">
+                      <div className="min-w-0">
+                        <h4 className="font-semibold text-gray-900 truncate">
+                          {item.name}
+                        </h4>
+                        <p className="text-xs text-gray-600">
+                          Precio unitario: {item.price}
+                        </p>
+                        {item.comments && (
+                          <p className="mt-1 text-xs text-gray-500 italic line-clamp-2">
+                            {item.comments}
+                          </p>
+                        )}
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => removeItem(item.id)}
+                        className="text-red-600 hover:text-red-800 h-8 px-2"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() =>
+                            handleQuantityChange(item.id, item.quantity - 1)
+                          }
+                          className="h-8 w-8 px-0"
+                        >
+                          −
+                        </Button>
+                        <span className="w-8 text-center text-sm font-medium">
+                          {item.quantity}
+                        </span>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() =>
+                            handleQuantityChange(item.id, item.quantity + 1)
+                          }
+                          className="h-8 w-8 px-0"
+                        >
+                          +
+                        </Button>
+                      </div>
+
+                      <div className="text-right">
+                        <p className="text-xs text-gray-500">Total</p>
+                        <p className="text-sm font-semibold text-gray-900">
+                          ${lineTotal.toFixed(2)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-3">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          const nextId = editingCommentsId === item.id ? null : item.id;
+                          setEditingCommentsId(nextId);
+                          if (nextId) {
+                            setEditingText(item.comments || "");
+                          }
+                        }}
+                        className="text-gray-700 hover:text-gray-900"
+                      >
+                        {editingCommentsId === item.id
+                          ? "Ocultar comentarios"
+                          : "Editar comentarios"}
+                      </Button>
+
+                      {editingCommentsId === item.id && (
+                        <div className="mt-2 space-y-2">
+                          <Textarea
+                            value={editingText}
+                            onChange={(e) => setEditingText(e.target.value.slice(0, MAX_COMMENTS_LENGTH))}
+                            onKeyDown={(e) => {
+                              const isSave = (e.key === 'Enter' && (e.metaKey || e.ctrlKey));
+                              const isCancel = (e.key === 'Escape');
+                              if (isSave) {
+                                e.preventDefault();
+                                updateComments(item.id, editingText.trim());
+                                toast.success('Comentarios actualizados');
+                                setEditingCommentsId(null);
+                              } else if (isCancel) {
+                                e.preventDefault();
+                                setEditingText(item.comments || '');
+                                setEditingCommentsId(null);
+                              }
+                            }}
+                            placeholder="Ej: Sin cebolla, extra salsa..."
+                            className="h-20 text-sm resize-none"
+                          />
+                          <div className="flex items-center justify-between text-xs text-gray-500">
+                            <span>
+                              {editingText.length}/{MAX_COMMENTS_LENGTH}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Button
+                              type="button"
+                              size="sm"
+                              className="text-blue-700 hover:text-blue-900"
+                              variant="outline"
+                              onClick={() => {
+                                updateComments(item.id, editingText.trim());
+                                toast.success('Comentarios actualizados');
+                                setEditingCommentsId(null);
+                              }}
+                            >
+                              <Check className="h-4 w-4" />
+                              Guardar
+                            </Button>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              onClick={() => {
+                                setEditingText(item.comments || '');
+                                setEditingCommentsId(null);
+                              }}
+                            >
+                              Cancelar
+                            </Button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })
+            )}
+
+          </div>
           <div className="p-4 border-t bg-gray-50">
-            <div className="text-right space-y-2">
+            <div className="space-y-2">
               <div className="flex justify-between text-sm">
-                <span>Total:</span>
-                <span className="font-bold text-orange-600">${total.toFixed(2)}</span>
+                <span>Subtotal</span>
+                <span className="font-bold text-gray-900">
+                  ${total.toFixed(2)}
+                </span>
               </div>
               {cart.length > 0 && (
                 <Button
                   onClick={handleOrder}
-                  className="w-full mt-2 bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white flex items-center justify-center space-x-2"
+                  className="w-full mt-2 bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white flex items-center justify-center gap-2"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>Realizar Pedido</span>
+                  Realizar Pedido
                 </Button>
               )}
             </div>
