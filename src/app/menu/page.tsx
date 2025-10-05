@@ -1,16 +1,9 @@
 "use client";
-
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import { CTA } from "@/components/CTA";
 import { AddToCartDialog } from "@/components/AddToCartDialog";
+// Navbar y Footer ahora se renderizan globalmente desde el layout
 
-const navItems = [
-  { label: "Inicio", href: "/" },
-  { label: "Nosotros", href: "/about" },
-  { label: "Menú", href: "/menu" },
-  { label: "Contacto", href: "/contact" },
-];
+// navItems globales ahora están en el layout
 
 const tacos = [
   { nombre: "Taco de Rib-Eye", descripcion: "Delicioso Rib-Eye marinado.", precio: "$18" },
@@ -48,7 +41,6 @@ const bebidas = [
 export default function Menu() {
   return (
     <div className="min-h-screen">
-      <Navbar navItems={navItems} />
       
       {/* EncabezadoDeMenu */}
       <section className="relative h-96 bg-gradient-to-r from-orange-600 to-orange-700 flex items-center justify-center text-center text-white overflow-hidden">
@@ -147,7 +139,7 @@ export default function Menu() {
         enlaceBoton="#dishes"
       />
 
-      <Footer navItems={navItems} />
+      {/* Footer global provisto por el layout */}
     </div>
   );
 }

@@ -1,27 +1,16 @@
 "use client";
-
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import { CTA } from "@/components/CTA";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
-import { useToast } from "@/components/ui/use-toast"; // Asumiendo que existe o usar Sonner directamente
-import { Toaster } from "@/components/ui/sonner"; // Usando Sonner para toasts
 import { toast } from "sonner";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 
-const navItems = [
-  { label: "Inicio", href: "/" },
-  { label: "Nosotros", href: "/about" },
-  { label: "Menú", href: "/menu" },
-  { label: "Contacto", href: "/contact" },
-];
+// Navbar y Footer ahora se renderizan globalmente desde el layout
 
 const formSchema = z.object({
   name: z.string().min(2, "El nombre debe tener al menos 2 caracteres."),
@@ -49,10 +38,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen">
-      <Toaster /> {/* Para mostrar toasts de Sonner */}
-      <Navbar navItems={navItems} />
-      
+    <div className="min-h-screen">    
       {/* EncabezadoDePagina */}
       <section className="py-20 bg-white border-b-4 border-orange-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -182,8 +168,6 @@ export default function Contact() {
         textoBoton="Ver Menú"
         enlaceBoton="/menu"
       />
-
-      <Footer navItems={navItems} />
     </div>
   );
 }

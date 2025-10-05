@@ -2,34 +2,15 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Home, Users, ForkKnife, Phone, MessageCircle } from "lucide-react";
+import { Home, Users, ForkKnife, Phone } from "lucide-react";
+import { NAV_ITEMS } from "@/lib/nav";
 import { CartSheet } from "@/components/CartSheet";
 
-interface NavItem {
-  label: string;
-  href: string;
-  icon: React.ComponentType<{ className?: string }>;
-}
-
-interface NavbarProps {
-  navItems: NavItem[];
-}
-
-export function Navbar({ navItems }: NavbarProps) {
+export function Navbar() {
   const pathname = usePathname();
-
-  // Configuración de items con íconos temáticos (sorprendente toque visual)
-  const fullNavItems: NavItem[] = [
-    { label: "Inicio", href: "/", icon: Home },
-    { label: "Nosotros", href: "/about", icon: Users },
-    { label: "Menú", href: "/menu", icon: ForkKnife },
-    { label: "Contacto", href: "/contact", icon: Phone },
-  ];
-
   const getNavLinkClasses = (href: string) => {
     const isActive = pathname === href;
     return `flex items-center space-x-2 px-3 py-2 rounded-md transition-all duration-300 ${
@@ -38,6 +19,15 @@ export function Navbar({ navItems }: NavbarProps) {
         : "text-gray-700 hover:bg-orange-50 hover:text-orange-600"
     }`;
   };
+
+  const iconMap = {
+    home: Home,
+    users: Users,
+    forkKnife: ForkKnife,
+    phone: Phone,
+  } as const;
+
+  const navItems = NAV_ITEMS;
 
   return (
     <nav className="bg-white shadow-lg border-b border-orange-100 z-50 relative overflow-visible">
@@ -58,12 +48,12 @@ export function Navbar({ navItems }: NavbarProps) {
 
           {/* Navegación desktop: Íconos + labels en un contenedor centrado con hover effects */}
           <ul className="hidden md:flex items-center space-x-1">
-            {fullNavItems.map((item) => {
-              const Icon = item.icon;
+            {navItems.map((item) => {
+              const Icon = item.iconKey ? iconMap[item.iconKey] : null;
               return (
                 <li key={item.href}>
                   <Link href={item.href} className={getNavLinkClasses(item.href)}>
-                    <Icon className="h-5 w-5" />
+                    {Icon && <Icon className="h-5 w-5" />}
                     <span className="hidden sm:inline">{item.label}</span>
                   </Link>
                 </li>
@@ -103,8 +93,8 @@ export function Navbar({ navItems }: NavbarProps) {
 
                 {/* Lista de navegación vertical con íconos */}
                 <ul className="flex-1 p-4 space-y-2">
-                  {fullNavItems.map((item) => {
-                    const Icon = item.icon;
+                  {navItems.map((item) => {
+                    const Icon = item.iconKey ? iconMap[item.iconKey] : null;
                     return (
                       <li key={item.href}>
                         <Link
@@ -112,7 +102,7 @@ export function Navbar({ navItems }: NavbarProps) {
                           className={`${getNavLinkClasses(item.href)} justify-start w-full`}
                           onClick={() => {}}
                         >
-                          <Icon className="h-5 w-5 flex-shrink-0" />
+                          {Icon && <Icon className="h-5 w-5 flex-shrink-0" />}
                           <span>{item.label}</span>
                         </Link>
                       </li>

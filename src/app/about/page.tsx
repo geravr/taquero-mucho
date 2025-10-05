@@ -1,17 +1,9 @@
 "use client";
-
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 import { TeamMemberCard } from "@/components/TeamMemberCard";
 import { CTA } from "@/components/CTA";
 import Image from "next/image";
 
-const navItems = [
-  { label: "Inicio", href: "/" },
-  { label: "Nosotros", href: "/about" },
-  { label: "Menú", href: "/menu" },
-  { label: "Contacto", href: "/contact" },
-];
+// Navbar y Footer ahora se renderizan globalmente desde el layout
 
 export default function About() {
   const teamMembers = [
@@ -21,9 +13,7 @@ export default function About() {
   ];
 
   return (
-    <div className="min-h-screen">
-      <Navbar navItems={navItems} />
-      
+    <div className="min-h-screen">      
       {/* EncabezadoDePagina */}
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -79,7 +69,7 @@ export default function About() {
         enlaceBoton="/contact"
       />
 
-      <Footer navItems={navItems} />
+      {/* Footer global provisto por el layout */}
     </div>
   );
 }

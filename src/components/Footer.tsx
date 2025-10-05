@@ -1,12 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { NAV_ITEMS } from "@/lib/nav";
 
-interface FooterProps {
-  navItems: { label: string; href: string }[];
-}
-
-export function Footer({ navItems }: FooterProps) {
+export function Footer() {
+  const navItems = NAV_ITEMS;
   return (
     <footer className="bg-gray-900 text-white py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
