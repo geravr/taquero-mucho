@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { Button } from "@/components/ui/button";
 import { AddToCartDialog } from "@/components/AddToCartDialog";
 import { useCart } from "@/store/useCart";
 // Navbar y Footer ahora se renderizan globalmente desde el layout
