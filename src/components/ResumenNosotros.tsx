@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
-import { BUSINESS } from "@/lib/business";
+import { ABOUT } from "@/lib/about";
 
 export function ResumenNosotros() {
   return (
@@ -11,22 +11,22 @@ export function ResumenNosotros() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
         <div>
           <Image
-            src="/images/about.jpg"
-            alt={`Local de ${BUSINESS.name}`}
+            src={ABOUT.summary.imageSrc}
+            alt={ABOUT.summary.imageAlt}
             width={600}
             height={400}
             className="rounded-lg shadow-lg grayscale"
           />
         </div>
         <div>
-          <h3 className="text-lg font-semibold text-orange-600 mb-2">NUESTRA HISTORIA</h3>
-          <h2 className="text-3xl font-bold mb-6 text-gray-800">Pasión por la Tradición, Desde 1970</h2>
+          <h3 className="text-lg font-semibold text-orange-600 mb-2">{ABOUT.summary.sectionTitle}</h3>
+          <h2 className="text-3xl font-bold mb-6 text-gray-800">{ABOUT.summary.heading}</h2>
           <p className="text-gray-600 mb-8">
-            En Taquero Mucho, la historia inventada comienza en 1970. Creamos un ambiente cálido y divertido donde el taco es protagonista. Todo en esta web es ficticio, excepto nuestros deliciosos platillos.
+            {ABOUT.summary.paragraph}
           </p>
-          <Link href="/about">
+          <Link href={ABOUT.summary.linkHref}>
             <Button className="bg-orange-600 hover:bg-orange-700 text-white">
-              Conoce Más
+              {ABOUT.summary.linkLabel}
             </Button>
           </Link>
         </div>

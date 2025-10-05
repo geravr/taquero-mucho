@@ -1,12 +1,13 @@
 "use client";
 
 import { Beef, BookOpen, Heart } from "lucide-react";
+import { HOME } from "@/lib/home";
 
-const valores = [
-  { icon: Beef, title: "Productos de Calidad", text: "Utilizamos ingredientes locales y de temporada para ofrecerte siempre el mejor sabor." },
-  { icon: BookOpen, title: "Tradición Viva", text: "Cada platillo lleva la esencia de nuestras raíces, cocinado con el cariño de siempre." },
-  { icon: Heart, title: "Servicio con Amor", text: "Te recibimos como en casa, porque aquí cada comensal es parte de la familia." },
-];
+const iconMap = {
+  beef: Beef,
+  book: BookOpen,
+  heart: Heart,
+} as const;
 
 export function PropuestaDeValor() {
   return (
@@ -14,8 +15,8 @@ export function PropuestaDeValor() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-3xl font-bold text-center mb-16 text-gray-800">Nuestros Valores</h2>
         <div className="grid md:grid-cols-3 gap-8">
-          {valores.map((valor, index) => {
-            const Icon = valor.icon;
+          {HOME.valores.map((valor, index) => {
+            const Icon = iconMap[valor.iconKey];
             return (
               <div key={index} className="text-center">
                 <Icon className="w-12 h-12 text-orange-600 mx-auto mb-4" />

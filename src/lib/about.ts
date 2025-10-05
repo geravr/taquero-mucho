@@ -22,6 +22,15 @@ export type AboutInfo = {
   story: string;
   teamMembers: TeamMember[];
   cta: AboutCTA;
+  summary: {
+    sectionTitle: string;
+    heading: string;
+    paragraph: string;
+    imageSrc: string;
+    imageAlt: string;
+    linkHref: string;
+    linkLabel: string;
+  };
 };
 
 export const ABOUT: AboutInfo = {
@@ -58,5 +67,15 @@ export const ABOUT: AboutInfo = {
       "Lleva el alma de la taquería a tu reunión: carne jugosa, tortillas recién hechas y salsas que prenden el paladar. Nos encargamos de todo para que tú solo disfrutes del momento… y de los tacos.",
     textoBoton: "Cotiza tu Evento",
     enlaceBoton: "/contact",
+  },
+  summary: {
+    sectionTitle: "NUESTRA HISTORIA",
+    heading: "Pasión por la Tradición, Desde 1970",
+    paragraph:
+      "En Taquero Mucho, la historia inventada comienza en 1970. Creamos un ambiente cálido y divertido donde el taco es protagonista. Todo en esta web es ficticio, excepto nuestros deliciosos platillos.",
+    imageSrc: "/images/about.jpg",
+    imageAlt: "Local de Taquero Mucho",
+    linkHref: "/about",
+    linkLabel: "Conoce Más",
   },
 };
