@@ -1,5 +1,6 @@
 export type BusinessInfo = {
   name: string;
+  description: string;
   logoSrc: string; // public path
   phone: string; // display format
   phoneHref: string; // tel: link
@@ -14,6 +15,8 @@ export type BusinessInfo = {
 
 export const BUSINESS: BusinessInfo = {
   name: "Taquero Mucho",
+  description:
+    "Taquería artesanal con sabor auténtico. Tacos, bebidas y buen ambiente.",
   logoSrc: "/logo-taqueria.png",
   phone: "+52 1 55 8000 1970",
   phoneHref: "tel:+5215580001970",
