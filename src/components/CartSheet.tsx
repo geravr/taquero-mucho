@@ -69,8 +69,8 @@ export function CartSheet() {
   };
 
   const onAddressSubmit = (data: AddressFormData) => {
-    const whatsappNumber = "523781421812";
-    const message = `Hola, quiero hacer un pedido en Taquería del Abuelo:\n\n` +
+    const whatsappNumber = "525580001970";
+    const message = `Hola, quiero hacer un pedido en Taquero Mucho:\n\n` +
       cart.map(item => 
         `- ${item.name} x ${item.quantity} ${item.comments ? `(${item.comments})` : ''} - ${item.price}`
       ).join('\n') + 
@@ -342,7 +342,7 @@ export function CartSheet() {
                     <FormLabel>Domicilio</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="Ej: Insurgentes #63, Cañadas de Obregón, Jalisco"
+                        placeholder="Ej: Av. del Sabor #170, Col. La Salsa, Ciudad del Taco"
                         className="w-full"
                         {...field}
                       />

@@ -11,7 +11,7 @@ export function ResumenNosotros() {
         <div>
           <Image
             src="/images/about.jpg"
-            alt="Local de Taquería del Abuelo"
+            alt="Local de Taquero Mucho"
             width={600}
             height={400}
             className="rounded-lg shadow-lg grayscale"
@@ -21,7 +21,7 @@ export function ResumenNosotros() {
           <h3 className="text-lg font-semibold text-orange-600 mb-2">NUESTRA HISTORIA</h3>
           <h2 className="text-3xl font-bold mb-6 text-gray-800">Pasión por la Tradición, Desde 1970</h2>
           <p className="text-gray-600 mb-8">
-            Somos un negocio familiar de Cañadas de Obregón. Cada taco que servimos es una celebración de la autenticidad, preparado con ingredientes de la más alta calidad y el cariño que nos distingue.
+            En Taquero Mucho, la historia inventada comienza en 1970. Creamos un ambiente cálido y divertido donde el taco es protagonista. Todo en esta web es ficticio, excepto nuestros deliciosos platillos.
           </p>
           <Link href="/about">
             <Button className="bg-orange-600 hover:bg-orange-700 text-white">

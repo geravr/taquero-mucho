@@ -1,11 +1,11 @@
 "use client";
 
-import { Apple, BookOpen, Heart } from "lucide-react";
+import { Beef, BookOpen, Heart } from "lucide-react";
 
 const valores = [
-  { icon: Apple, title: "Ingredientes Frescos", text: "Seleccionamos la mejor carne y verduras frescas para garantizar un sabor inigualable." },
-  { icon: BookOpen, title: "Recetas de Familia", text: "Nuestra sazón es un legado de recetas que han pasado de generación en generación." },
-  { icon: Heart, title: "Hecho con Pasión", text: "Somos una familia que ama compartir su pasión por la auténtica comida mexicana." },
+  { icon: Beef, title: "Productos de Calidad", text: "Utilizamos ingredientes locales y de temporada para ofrecerte siempre el mejor sabor." },
+  { icon: BookOpen, title: "Tradición Viva", text: "Cada platillo lleva la esencia de nuestras raíces, cocinado con el cariño de siempre." },
+  { icon: Heart, title: "Servicio con Amor", text: "Te recibimos como en casa, porque aquí cada comensal es parte de la familia." },
 ];
 
 export function PropuestaDeValor() {

@@ -160,8 +160,8 @@ export default function Menu() {
       {/* CTA */}
       <CTA
         icono="🌮"
-        titulo="¿Listo para tu ordenar?"
-        parrafo="Haz tu pedido por WhatsApp y disfruta del auténtico sabor del Abuelo en casa."
+        titulo="¿Listo para ordenar?"
+        parrafo="Haz tu pedido por WhatsApp y disfruta del sabor de Taquero Mucho en casa."
         textoBoton="¡Pide ahora!"
         enlaceBoton="#dishes"
       />

@@ -10,7 +10,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row justify-center md:justify-between items-center gap-6 md:gap-0">
           <Link href="/" className="text-xl md:text-2xl font-bold text-orange-600">
-            Taquería del Abuelo
+            Taquero Mucho
           </Link>
           <ul className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-8 text-center">
             {navItems.map((item) => (
@@ -22,7 +22,7 @@ export function Footer() {
             ))}
           </ul>
           <p className="text-sm text-gray-400 text-center order-first md:order-last">
-            © 2025 Taquería del Abuelo. Todos los derechos reservados.
+            © {new Date().getFullYear()} Taquero Mucho. Todos los derechos reservados.
           </p>
         </div>
       </div>

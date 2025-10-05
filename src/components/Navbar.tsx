@@ -37,7 +37,7 @@ export function Navbar() {
           <Link href="/" className="relative -mb-16 bg-white rounded-full p-1 size-32 shadow-md">
               <Image
                 src="/logo-taqueria.png"
-                alt="Taquería del Abuelo"
+                alt="Taquero Mucho"
                 width={450}
                 height={450}
                 className="object-contain rounded-full"
@@ -85,7 +85,7 @@ export function Navbar() {
                 <div className="p-4 border-b border-gray-200 flex items-center space-x-3">
                   <Image
                     src="/logo-taqueria.png"
-                    alt="Taquería del Abuelo"
+                    alt="Taquero Mucho"
                     width={100}
                     height={100}
                     className="h-16 w-auto rounded-full object-contain"

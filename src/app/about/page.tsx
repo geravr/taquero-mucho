@@ -7,9 +7,9 @@ import Image from "next/image";
 
 export default function About() {
   const teamMembers = [
-    { imageSrc: "/images/perfil-1.jpg", name: "Gilberto Martínez", role: "Dueño de Negocio" },
-    { imageSrc: "/images/perfil-2.jpg", name: "Tere Quezada", role: "La mera mera" },
-    { imageSrc: "/images/perfil-3.jpg", name: "Saúl Martínez", role: "Taquero" },
+    { imageSrc: "/images/perfil-1.jpg", name: "Valentina Sosa", role: "Fundadora" },
+    { imageSrc: "/images/perfil-2.jpg", name: "Raúl Chilango", role: "Maestro Taquero" },
+    { imageSrc: "/images/perfil-3.jpg", name: "Lupita Limón", role: "Jefa de Salsa" },
   ];
 
   return (
@@ -32,17 +32,17 @@ export default function About() {
           <div className="relative">
             <Image
               src="/images/about.jpg"
-              alt="Historia de Taquería del Abuelo"
+              alt="Historia de Taquero Mucho"
               width={600}
               height={400}
               className="rounded-lg shadow-lg filter sepia-[0.3] border-4 border-orange-600"
             />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-orange-600 mb-2 uppercase tracking-wide">EST. 2021</h3>
-            <h2 className="text-3xl font-bold mb-6 text-gray-800">Cuatro Años Compartiendo Sabor y Tradición</h2>
+            <h3 className="text-lg font-semibold text-orange-600 mb-2 uppercase tracking-wide">EST. 1970</h3>
+            <h2 className="text-3xl font-bold mb-6 text-gray-800">Más de Medio Siglo Honrando al Taco</h2>
             <p className="text-gray-600 leading-relaxed">
-              En Cañadas de Obregón, nuestra taquería nace del amor por la carne de calidad y las recetas que han pasado de generación en generación. Fundada por Gilberto Martínez y su familia, nuestro compromiso es ofrecer un ambiente familiar donde cada bocado es un homenaje a nuestras raíces.
+              Nacida en 1970, Taquero Mucho es una taquería ficticia que celebra el taco como patrimonio. Nuestra historia inventada habla de generaciones que se reúnen alrededor de la plancha, de salsas que cuentan cuentos y de tortillas que abrazan cada relleno con cariño. Todo aquí es para que disfrutes y te inspires, manteniendo nuestros platillos intactos.
             </p>
           </div>
         </div>
@@ -63,9 +63,9 @@ export default function About() {
       {/* CTA */}
       <CTA
         icono="🎉🌮"
-        titulo="La Mejor Opción Para Tus Eventos"
-        parrafo="Garantizamos calidad y sabor en cada evento. Ofrecemos los mejores cortes y recetas tradicionales, haciendo de tu celebración una experiencia inolvidable con el mejor sazón."
-        textoBoton="Contrataciones"
+        titulo="Tacos que Arman Fiesta"
+        parrafo="Lleva el alma de la taquería a tu reunión: carne jugosa, tortillas recién hechas y salsas que prenden el paladar. Nos encargamos de todo para que tú solo disfrutes del momento… y de los tacos."
+        textoBoton="Cotiza tu Evento"
         enlaceBoton="/contact"
       />
 

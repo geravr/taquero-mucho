@@ -58,15 +58,15 @@ export default function Contact() {
               <h3 className="text-2xl font-bold mb-4 text-gray-800">Información</h3>
               <p className="text-gray-600 mb-4">
                 <strong>Dirección:</strong><br />
-                Insurgentes #63, Cañadas de Obregón
+                Av. del Sabor #170, Col. La Salsa, Ciudad del Taco
               </p>
               <p className="text-gray-600 mb-4">
                 <strong>Teléfono:</strong><br />
-                <a href="tel:+5213781421812" className="text-orange-600 hover:underline">+52 1 378 142 1812</a>
+                <a href="tel:+5215580001970" className="text-orange-600 hover:underline">+52 1 55 8000 1970</a>
               </p>
               <p className="text-gray-600 mb-8">
                 <strong>Email:</strong><br />
-                <a href="mailto:contacto@taqueriadelabuelo.com" className="text-orange-600 hover:underline">contacto@taqueriadelabuelo.com</a>
+                <a href="mailto:hola@taqueromucho.mx" className="text-orange-600 hover:underline">hola@taqueromucho.mx</a>
               </p>
               <h3 className="text-2xl font-bold mb-4 text-gray-800">Horarios</h3>
               <p className="text-gray-600">Jueves a Domingo: 6:00pm - 11:00pm</p>
@@ -146,14 +146,14 @@ export default function Contact() {
           <div className="border-4 border-orange-600 rounded-lg overflow-hidden shadow-lg">
             <AspectRatio ratio={16 / 9}>
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.1234567890123!2d-102.707123456789!3d20.707123456789!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842a7f123456789%3A0x123456789abcdef!2sInsurgentes%2063%2C%20Cañadas%20de%20Obregón%2C%20Jal.%2C%20M%C3%A9xico!5e0!3m2!1ses!2smx!4v1720000000000"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.1234567890123!2d-99.167!3d19.432!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1f92c12345678%3A0xabcdef1234567890!2sAv.%20del%20Sabor%20170%2C%20La%20Salsa%2C%20Ciudad%20del%20Taco!5e0!3m2!1ses!2smx!4v1720000000001"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
                 allowFullScreen={true}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title="Ubicación de Taquería del Abuelo"
+                title="Ubicación de Taquero Mucho"
               />
             </AspectRatio>
           </div>
@@ -165,7 +165,7 @@ export default function Contact() {
         icono="📍"
         titulo="¡Te Esperamos!"
         parrafo="Ven y disfruta del auténtico sabor de la tradición en un ambiente cálido y familiar."
-        textoBoton="Ver Menú"
+        textoBoton="🌮 Ver Menú"
         enlaceBoton="/menu"
       />
     </div>
