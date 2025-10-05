@@ -1,12 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { ForkKnife, Minus, Plus } from "lucide-react";
+import { ShoppingCart, Minus, Plus } from "lucide-react";
 import { useCart } from "@/store/useCart";
 import { toast } from "sonner";
 
@@ -16,7 +24,11 @@ interface AddToCartDialogProps {
   buttonText?: string;
 }
 
-export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProps) {
+export function AddToCartDialog({
+  name,
+  price,
+  buttonText,
+}: AddToCartDialogProps) {
   const [open, setOpen] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [comments, setComments] = useState("");
@@ -29,18 +41,19 @@ export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProp
     e.preventDefault();
     if (quantity > 0) {
       addItem({ name, price, quantity, comments: comments.trim() });
-      toast.success(
-        `${quantity} x ${name} agregado al carrito`,
-        {
-          action: {
-            label: "Ver carrito",
-            onClick: () => {
+      toast.success(`${quantity} x ${name} agregado al carrito`, {
+        action: (
+          <Button
+            variant="link"
+            onClick={() => {
               setOpenCart(true);
               toast.dismiss();
-            },
-          },
-        }
-      );
+            }}
+          >
+            Ver pedido
+          </Button>
+        ),
+      });
       setQuantity(1);
       setComments("");
       setOpen(false);
@@ -55,10 +68,10 @@ export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProp
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button 
-          variant="default" 
+        <Button
+          variant="default"
           className={`bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold rounded-full px-6 py-2 text-sm min-w-[70px] flex-shrink-0 shadow-md transition-all duration-200 hover:shadow-lg ${
-            buttonText === 'Agregar' ? 'w-auto' : ''
+            buttonText === "Agregar" ? "w-auto" : ""
           }`}
         >
           {triggerText}
@@ -68,15 +81,14 @@ export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProp
         <div className="p-6 bg-gradient-to-b from-orange-50 to-white">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-3 text-2xl font-bold text-gray-800 mb-1">
-              <ForkKnife className="h-6 w-6 text-orange-600" />
-              Agregar al carrito
-            </DialogTitle>
-            <div className="flex items-center gap-2 mb-4">
-              <h3 className="text-lg font-semibold text-gray-900">{name}</h3>
-              <Badge variant="secondary" className="bg-orange-100 text-orange-800 border-orange-200">
+              {name}
+              <Badge
+                variant="secondary"
+                className="bg-green-100 text-green-800 border-green-200"
+              >
                 ${price}
               </Badge>
-            </div>
+            </DialogTitle>
             <DialogDescription className="text-sm text-gray-600">
               Selecciona la cantidad y agrega notas especiales para tu orden.
             </DialogDescription>
@@ -85,7 +97,10 @@ export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProp
           <form onSubmit={handleSubmit} className="space-y-6 mt-4">
             {/* Quantity Selector */}
             <div className="space-y-2">
-              <Label htmlFor="quantity" className="text-sm font-medium text-gray-700">
+              <Label
+                htmlFor="quantity"
+                className="text-sm font-medium text-gray-700"
+              >
                 Cantidad
               </Label>
               <div className="flex items-center justify-center gap-4 bg-white rounded-lg p-3 border border-gray-200 shadow-sm">
@@ -119,23 +134,38 @@ export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProp
 
             {/* Comments */}
             <div className="space-y-2">
-              <Label htmlFor="comments" className="text-sm font-medium text-gray-700 flex items-center gap-1">
+              <Label
+                htmlFor="comments"
+                className="text-sm font-medium text-gray-700 flex items-center gap-1"
+              >
                 Notas especiales (opcional)
-                <span className="text-xs text-gray-500">(ej: sin cebolla, extra salsa)</span>
+                <span className="text-xs text-gray-500">
+                  (ej: sin cebolla, extra salsa)
+                </span>
               </Label>
               <Textarea
                 id="comments"
-                placeholder="Describe cualquier modificación..."
+                placeholder="Escribe cualquier comentario..."
                 value={comments}
-                onChange={(e) => setComments(e.target.value.slice(0, MAX_COMMENTS_LENGTH))}
+                onChange={(e) =>
+                  setComments(e.target.value.slice(0, MAX_COMMENTS_LENGTH))
+                }
                 className="w-full h-24 resize-none rounded-lg border border-gray-300 focus:border-orange-500 focus:ring-orange-500 text-sm"
                 maxLength={MAX_COMMENTS_LENGTH}
               />
               <div className="flex justify-between text-xs text-gray-500">
-                <span>{comments.length}/{MAX_COMMENTS_LENGTH} caracteres</span>
+                <span>
+                  {comments.length}/{MAX_COMMENTS_LENGTH} caracteres
+                </span>
                 {comments.length > 0 && (
-                  <span className={`font-medium ${comments.length > MAX_COMMENTS_LENGTH - 20 ? 'text-orange-600' : ''}`}>
-                    {comments.trim() ? 'Notas agregadas' : ''}
+                  <span
+                    className={`font-medium ${
+                      comments.length > MAX_COMMENTS_LENGTH - 20
+                        ? "text-orange-600"
+                        : ""
+                    }`}
+                  >
+                    {comments.trim() ? "Notas agregadas" : ""}
                   </span>
                 )}
               </div>
@@ -144,21 +174,21 @@ export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProp
         </div>
 
         <DialogFooter className="px-6 py-4 bg-gray-50 border-t">
-          <Button 
-            type="button" 
-            variant="outline" 
+          <Button
+            type="button"
+            variant="outline"
             onClick={() => setOpen(false)}
             className="px-6"
           >
             Cancelar
           </Button>
-          <Button 
-            type="submit" 
+          <Button
+            type="submit"
             onClick={handleSubmit}
             className="px-6 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-md hover:shadow-lg"
           >
-            <ForkKnife className="h-4 w-4 mr-2" />
-            Agregar {quantity > 1 ? `${quantity}x` : ''} al carrito
+            <ShoppingCart className="h-4 w-4 mr-2" />
+            Agregar {quantity > 1 ? `${quantity}x` : ""} al carrito
           </Button>
         </DialogFooter>
       </DialogContent>
