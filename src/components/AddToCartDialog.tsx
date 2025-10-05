@@ -40,9 +40,8 @@ export function AddToCartDialog({ name, price }: AddToCartDialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="flex items-center space-x-2 border-orange-300 text-orange-600 hover:bg-orange-50">
-          <Plus className="h-4 w-4" />
-          <span>Agregar</span>
+        <Button variant="default" className="bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-full px-6 py-2 text-sm min-w-[70px] flex-shrink-0">
+          {price}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
