@@ -5,7 +5,7 @@ import { create } from "zustand";
 interface CartItem {
   id: string;
   name: string;
-  price: string;
+  price: number;
   quantity: number;
   comments: string;
 }

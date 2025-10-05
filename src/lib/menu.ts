@@ -1,13 +1,13 @@
 export type FeatureDish = {
   nombre: string;
-  precio: string;
+  precio: number;
   image: string;
   descripcion: string;
 };
 
 export type Dish = {
   nombre: string;
-  precio: string;
+  precio: number;
 };
 
 export type MenuInfo = {
@@ -50,19 +50,19 @@ export const MENU: MenuInfo = {
     featuredDishes: [
       {
         nombre: "Taco de Bisteck de Res",
-        precio: "$18",
+        precio: 18,
         image: "/images/tacos/taco-de-bisteck.jpg",
         descripcion: "Bistec jugoso y tierno.",
       },
       {
         nombre: "Taco de Lengua de Res",
-        precio: "$22",
+        precio: 22,
         image: "/images/tacos/taco-de-lengua.jpg",
         descripcion: "Lengua suave y sabrosa.",
       },
       {
         nombre: "Taco de Longaniza",
-        precio: "$18",
+        precio: 18,
         image: "/images/tacos/taco-de-longaniza.jpg",
         descripcion: "Longaniza ahumada con especias.",
       },
@@ -73,32 +73,32 @@ export const MENU: MenuInfo = {
     firstOption: {
       title: "Órdenes",
       dishes: [
-        { nombre: "Rib-Eye", precio: "$120" },
-        { nombre: "Arrachera", precio: "$120" },
-        { nombre: "Longaniza", precio: "$120" },
-        { nombre: "Carne al Pastor", precio: "$120" },
-        { nombre: "Lengua", precio: "$160" },
+        { nombre: "Rib-Eye", precio: 120 },
+        { nombre: "Arrachera", precio: 120 },
+        { nombre: "Longaniza", precio: 120 },
+        { nombre: "Carne al Pastor", precio: 120 },
+        { nombre: "Lengua", precio: 160 },
       ],
     },
     secondOption: {
       title: "Medias Órdenes",
       dishes: [
-        { nombre: "Rib-Eye", precio: "$90" },
-        { nombre: "Arrachera", precio: "$90" },
-        { nombre: "Longaniza", precio: "$90" },
-        { nombre: "Carne al Pastor", precio: "$90" },
-        { nombre: "Lengua", precio: "$120" },
+        { nombre: "Rib-Eye", precio: 90 },
+        { nombre: "Arrachera", precio: 90 },
+        { nombre: "Longaniza", precio: 90 },
+        { nombre: "Carne al Pastor", precio: 90 },
+        { nombre: "Lengua", precio: 120 },
       ],
     },
   },
   drinks: [
-    { nombre: "Agua de Sabor (1/2L)", precio: "$15" },
-    { nombre: "Agua de Sabor (1L)", precio: "$25" },
-    { nombre: "Coca-Cola (1/2L / Tapa rosca)", precio: "$20" },
-    { nombre: "Coca-Cola (1L / Tapa rosca)", precio: "$25" },
-    { nombre: "Refrescos de Sabor", precio: "$16" },
-    { nombre: "Cerveza Modelo", precio: "$30" },
-    { nombre: "Michelada", precio: "$35" },
+    { nombre: "Agua de Sabor (1/2L)", precio: 15 },
+    { nombre: "Agua de Sabor (1L)", precio: 25 },
+    { nombre: "Coca-Cola (1/2L / Tapa rosca)", precio: 20 },
+    { nombre: "Coca-Cola (1L / Tapa rosca)", precio: 25 },
+    { nombre: "Refrescos de Sabor", precio: 16 },
+    { nombre: "Cerveza Modelo", precio: 30 },
+    { nombre: "Michelada", precio: 35 },
   ],
   cta: {
     icono: "🌮",

@@ -40,13 +40,7 @@ export function CartSheet() {
     },
   });
 
-  const parsePrice = (priceStr: string): number => {
-    // Extract numeric value from price string (handles single prices or first in range)
-    const match = priceStr.match(/\$(\d+(?:\.\d+)?)/);
-    return match ? parseFloat(match[1]) : 0;
-  };
-
-  const total = cart.reduce((sum, item) => sum + (parsePrice(item.price) * item.quantity), 0);
+  const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
   const handleQuantityChange = (id: string, quantity: number) => {
     updateQuantity(id, quantity);
@@ -114,7 +108,7 @@ export function CartSheet() {
               <SheetTitle className="flex items-center gap-2">
                 Tu Carrito
                 <span className="inline-flex items-center justify-center rounded-full bg-orange-100 text-orange-700 text-xs px-2 py-0.5">
-                  {cartCount} {cartCount === 1 ? 'platillo' : 'platillos'}
+                  {cartCount}
                 </span>
               </SheetTitle>
               <SheetDescription>Revisa y actualiza tu pedido.</SheetDescription>
@@ -136,7 +130,7 @@ export function CartSheet() {
               </div>
             ) : (
               cart.map((item) => {
-                const unitPrice = parsePrice(item.price);
+                const unitPrice = item.price;
                 const lineTotal = unitPrice * item.quantity;
 
                 return (

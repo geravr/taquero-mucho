@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useCart } from "@/store/useCart";
@@ -11,7 +10,7 @@ import { toast } from "sonner";
 
 interface AddToCartDialogProps {
   name: string;
-  price: string;
+  price: number;
   buttonText?: string; // Nueva prop opcional para texto del botón trigger
 }
 
@@ -53,20 +52,35 @@ export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProp
         <DialogHeader>
           <DialogTitle>Agregar {name} al carrito</DialogTitle>
           <DialogDescription>
-            Precio: {price} | Especifica la cantidad y agrega comentarios si lo deseas.
+            Precio: ${price} | Especifica la cantidad y agrega comentarios si lo deseas.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <Label htmlFor="quantity">Cantidad</Label>
-            <Input
-              id="quantity"
-              type="number"
-              min="1"
-              value={quantity}
-              onChange={(e) => setQuantity(Number(e.target.value))}
-              className="w-full"
-            />
+            <div id="quantity" className="mt-2 flex items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setQuantity(Math.max(0, quantity - 1))}
+                className="h-8 w-8 px-0"
+              >
+                −
+              </Button>
+              <span className="w-8 text-center text-sm font-medium">
+                {quantity}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setQuantity(quantity + 1)}
+                className="h-8 w-8 px-0"
+              >
+                +
+              </Button>
+            </div>
           </div>
           <div>
             <Label htmlFor="comments">Comentarios (opcional)</Label>

@@ -50,7 +50,7 @@ export default function Menu() {
                     </p>
                     <div className="flex justify-between items-center">
                       <span className="text-lg font-bold text-gray-800">
-                        {dish.precio}
+                        ${dish.precio}
                       </span>
                       <AddToCartDialog
                         name={dish.nombre}
@@ -85,7 +85,7 @@ export default function Menu() {
                           {dish.nombre}
                         </span>
                         <span className="text-lg font-bold text-gray-800 mr-4">
-                          {dish.precio}
+                          ${dish.precio}
                         </span>
                         <AddToCartDialog
                           name={dish.nombre}
@@ -112,7 +112,7 @@ export default function Menu() {
                           {dish.nombre}
                         </span>
                         <span className="text-lg font-bold text-gray-800 mr-4">
-                          {dish.precio}
+                          ${dish.precio}
                         </span>
                         <AddToCartDialog
                           name={dish.nombre}
@@ -140,7 +140,7 @@ export default function Menu() {
                       {bebida.nombre}
                     </span>
                     <span className="text-lg font-bold text-gray-800 mr-4">
-                      {bebida.precio}
+                      ${bebida.precio}
                     </span>
                     <AddToCartDialog
                       name={bebida.nombre}
