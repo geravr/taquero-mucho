@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { AddToCartDialog } from "@/components/AddToCartDialog";
 import { CTA } from "@/components/CTA";
+import { BUSINESS } from "@/lib/business";
 import { useCart } from "@/store/useCart";
 import { Soup } from "lucide-react";
 // Navbar y Footer ahora se renderizan globalmente desde el layout
@@ -161,7 +162,7 @@ export default function Menu() {
       <CTA
         icono="🌮"
         titulo="¿Listo para ordenar?"
-        parrafo="Haz tu pedido por WhatsApp y disfruta del sabor de Taquero Mucho en casa."
+        parrafo={`Haz tu pedido por WhatsApp y disfruta del sabor de ${BUSINESS.name} en casa.`}
         textoBoton="¡Pide ahora!"
         enlaceBoton="#dishes"
       />

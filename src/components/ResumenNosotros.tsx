@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { BUSINESS } from "@/lib/business";
 
 export function ResumenNosotros() {
   return (
@@ -11,7 +12,7 @@ export function ResumenNosotros() {
         <div>
           <Image
             src="/images/about.jpg"
-            alt="Local de Taquero Mucho"
+            alt={`Local de ${BUSINESS.name}`}
             width={600}
             height={400}
             className="rounded-lg shadow-lg grayscale"

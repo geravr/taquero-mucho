@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { BUSINESS } from "@/lib/business";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
@@ -36,8 +37,8 @@ export function Navbar() {
           {/* Logo a la izquierda, con un toque sutil de naranja */}
           <Link href="/" className="relative -mb-16 bg-white rounded-full p-1 size-32 shadow-md">
               <Image
-                src="/logo-taqueria.png"
-                alt="Taquero Mucho"
+                src={BUSINESS.logoSrc}
+                alt={BUSINESS.name}
                 width={450}
                 height={450}
                 className="object-contain rounded-full"
@@ -84,8 +85,8 @@ export function Navbar() {
                 {/* Header del sheet con logo pequeño */}
                 <div className="p-4 border-b border-gray-200 flex items-center space-x-3">
                   <Image
-                    src="/logo-taqueria.png"
-                    alt="Taquero Mucho"
+                    src={BUSINESS.logoSrc}
+                    alt={BUSINESS.name}
                     width={100}
                     height={100}
                     className="h-16 w-auto rounded-full object-contain"
