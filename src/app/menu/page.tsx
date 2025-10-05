@@ -69,7 +69,7 @@ export default function Menu() {
                     alt={taco.nombre} 
                     width={300} 
                     height={200} 
-                    className="w-full h-48 object-cover object-bottom" 
+                    className="w-full h-48 object-cover lg:object-bottom object-[25%_75%]" 
                   />
                   <div className="p-4">
                     <h3 className="text-xl font-semibold mb-2 text-gray-800">{taco.nombre}</h3>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Home, Users, ForkKnife, Phone, Menu } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/nav";
 import { CartSheet } from "@/components/CartSheet";
@@ -76,6 +76,10 @@ export function Navbar() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px] bg-white border-l-orange-100 data-[state=closed]:duration-0">
+              <SheetHeader className="sr-only">
+                <SheetTitle>Menú de navegación</SheetTitle>
+                <SheetDescription>Enlaces principales del sitio</SheetDescription>
+              </SheetHeader>
               <div className="flex flex-col h-full">
                 {/* Header del sheet con logo pequeño */}
                 <div className="p-4 border-b border-gray-200 flex items-center space-x-3">
@@ -107,11 +111,6 @@ export function Navbar() {
                     );
                   })}
                 </ul>
-
-                {/* Botones en la parte inferior del sheet: Solo Carrito ahora */}
-                <div className="p-4 border-t border-gray-200 space-y-2">
-                  <CartSheet />
-                </div>
               </div>
             </SheetContent>
           </Sheet>
