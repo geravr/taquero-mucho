@@ -8,12 +8,12 @@ import { useCart } from "@/store/useCart";
 // navItems globales ahora están en el layout
 
 const tacos = [
-  { nombre: "Taco de Rib-Eye", precio: "$18", image: "https://static.photos/food/500x500/45" },
-  { nombre: "Taco de Bisteck de Res", precio: "$18", image: "https://static.photos/food/500x500/67" },
-  { nombre: "Taco de Longaniza", precio: "$18", image: "https://static.photos/food/500x500/89" },
-  { nombre: "Taco de Carne al Pastor", precio: "$18", image: "https://static.photos/food/500x500/12" },
-  { nombre: "Taco de Lengua de Res", precio: "$22", image: "https://static.photos/food/500x500/34" },
-  { nombre: "Taco de Arrachera", precio: "$18", image: "https://static.photos/food/500x500/56" },
+  { nombre: "Taco de Rib-Eye", precio: "$18", image: "https://static.photos/food/500x500/45", descripcion: "Delicioso Rib-Eye marinado." },
+  { nombre: "Taco de Bisteck de Res", precio: "$18", image: "https://static.photos/food/500x500/67", descripcion: "Bistec jugoso y tierno." },
+  { nombre: "Taco de Longaniza", precio: "$18", image: "https://static.photos/food/500x500/89", descripcion: "Longaniza ahumada con especias." },
+  { nombre: "Taco de Carne al Pastor", precio: "$18", image: "https://static.photos/food/500x500/12", descripcion: "Pastor tradicional con piña." },
+  { nombre: "Taco de Lengua de Res", precio: "$22", image: "https://static.photos/food/500x500/34", descripcion: "Lengua suave y sabrosa." },
+  { nombre: "Taco de Arrachera", precio: "$18", image: "https://static.photos/food/500x500/56", descripcion: "Arrachera grillada al punto." },
 ];
 
 const ordenes = [
@@ -71,9 +71,17 @@ export default function Menu() {
                     className="w-full h-48 object-cover" 
                   />
                   <div className="p-4">
-                    <h3 className="text-xl font-semibold mb-4 text-gray-800">{taco.nombre}</h3>
-                    <div className="flex justify-end">
-                      <AddToCartDialog name={taco.nombre} price={taco.precio} />
+                    <h3 className="text-xl font-semibold mb-2 text-gray-800">{taco.nombre}</h3>
+                    <p className="text-gray-600 mb-4 text-sm">{taco.descripcion}</p>
+                    <div className="flex justify-between items-center">
+                      <span className="bg-orange-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                        {taco.precio}
+                      </span>
+                      <AddToCartDialog 
+                        name={taco.nombre} 
+                        price={taco.precio} 
+                        buttonText="Agregar" 
+                      />
                     </div>
                   </div>
                 </div>

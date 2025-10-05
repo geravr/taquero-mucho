@@ -13,13 +13,17 @@ import { toast } from "sonner";
 interface AddToCartDialogProps {
   name: string;
   price: string;
+  buttonText?: string; // Nueva prop opcional para texto del botón trigger
 }
 
-export function AddToCartDialog({ name, price }: AddToCartDialogProps) {
+export function AddToCartDialog({ name, price, buttonText }: AddToCartDialogProps) {
   const [open, setOpen] = useState(false);
   const [quantity, setQuantity] = useState(1);
   const [comments, setComments] = useState("");
   const { addItem, setOpenCart } = useCart();
+
+  // Usar buttonText si se proporciona, sino el precio
+  const triggerText = buttonText || price;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,8 +44,13 @@ export function AddToCartDialog({ name, price }: AddToCartDialogProps) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="default" className="bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-full px-6 py-2 text-sm min-w-[70px] flex-shrink-0">
-          {price}
+        <Button 
+          variant="default" 
+          className={`bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-full px-6 py-2 text-sm min-w-[70px] flex-shrink-0 ${
+            buttonText === 'Agregar' ? 'w-auto' : ''
+          }`}
+        >
+          {triggerText}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
